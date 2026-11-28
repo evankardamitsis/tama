@@ -41,6 +41,20 @@ CONTENTFUL_ENVIRONMENT=staging npm run cf:migrate       # model first
 CONTENTFUL_ENVIRONMENT=staging npm run cf:import -- --apply
 ```
 
+Later migrations run by name, in order, after the model exists:
+
+```bash
+npm run cf:migrate -- 02-video-files.cjs       # film uploads on media items
+npm run cf:migrate -- 03-hero-video-files.cjs  # hero film uploads, desktop + phones
+npm run cf:migrate -- 04-simplify-photos.cjs   # photo = image, description, caption
+npm run cf:migrate -- 05-editor-tabs.cjs       # Content / Advanced tabs, page sections
+```
+
+04 and 05 only change what editors see; no entry is touched. The site reads
+a photo's pixel size from the file and works out image-vs-film itself
+(`src/lib/contentful/map.ts`), so those fields are optional and live on the
+Advanced tab.
+
 Both read `.env.local`. The import checks the space's locales before it
 writes anything: every field is keyed on the locale code, so a space created
 as `en` rather than `en-US` would otherwise fail on all 450 records one at a

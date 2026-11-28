@@ -5,7 +5,7 @@
  * runs the same functions against the real API and diffs the result against
  * `src/content`. So the thing that is tested is the thing that ships.
  */
-import type { Entry, Store } from "./store";
+import type { Asset, Entry, Store } from "./store";
 import type {
   AboutPage,
   AccordionItem,
@@ -44,6 +44,20 @@ const paras = (e: Entry, k: string): string[] | undefined => {
   return v ? v.split("\n\n") : undefined;
 };
 
+/**
+ * Pixel size comes from the uploaded file, so swapping a photo needs no
+ * typing. The stored numbers are only a fallback for assets that have not
+ * finished processing.
+ */
+function size(e: Entry, file: Asset["fields"]["file"]) {
+  const d = file?.details?.image;
+  return { width: d?.width ?? num(e, "width")!, height: d?.height ?? num(e, "height")! };
+}
+
+/** Kind is set by the site, not by editors: anything with a film is a film. */
+const isVideo = (e: Entry) =>
+  str(e, "kind") ? str(e, "kind") === "video" : Boolean(e.fields.videoFile || str(e, "videoUrl"));
+
 export function image(s: Store, ref: unknown): ImageAsset {
   const e = s.entry(ref);
   const file = s.asset(e.fields.image).fields.file;
@@ -59,8 +73,7 @@ export function image(s: Store, ref: unknown): ImageAsset {
   return {
     src: `https:${file!.url}`,
     alt: str(e, "alt")!,
-    width: num(e, "width")!,
-    height: num(e, "height")!,
+    ...size(e, file),
     crop,
     fit: str(e, "fit") as ImageAsset["fit"],
     position: str(e, "position"),
@@ -69,7 +82,7 @@ export function image(s: Store, ref: unknown): ImageAsset {
 
 export function media(s: Store, ref: unknown): GalleryItem {
   const e = s.entry(ref);
-  if (str(e, "kind") === "image") {
+  if (!isVideo(e)) {
     return { type: "image", image: image(s, ref), caption: str(e, "caption") };
   }
   const poster = s.asset(e.fields.image).fields.file;
@@ -83,8 +96,7 @@ export function media(s: Store, ref: unknown): GalleryItem {
       poster: {
         src: `https:${poster!.url}`,
         alt: str(e, "alt")!,
-        width: num(e, "width")!,
-        height: num(e, "height")!,
+        ...size(e, poster),
       },
       webm: str(e, "videoWebmUrl"),
     },
@@ -99,11 +111,18 @@ export function link(s: Store, ref: unknown): Link {
 
 export function hero(s: Store, ref: unknown): Hero {
   const e = s.entry(ref);
-  const src = str(e, "videoUrl");
+  // An uploaded film wins on each device; the URL fields are the fallback
+  // for films still served from the repo.
+  const film = (field: string) => {
+    const file = e.fields[field] ? s.asset(e.fields[field]).fields.file : undefined;
+    return file ? `https:${file.url}` : undefined;
+  };
+  const src = film("videoFile") ?? str(e, "videoUrl");
+  const mobileSrc = film("videoMobileFile") ?? str(e, "videoMobileUrl");
   return {
     image: image(s, e.fields.image),
     mobileImage: e.fields.mobileImage ? image(s, e.fields.mobileImage) : undefined,
-    video: src ? { src, mobileSrc: str(e, "videoMobileUrl") } : undefined,
+    video: src ? { src, mobileSrc } : undefined,
     fullVideo: e.fields.fullVideo
       ? {
           label: str(e, "fullVideoLabel")!,
