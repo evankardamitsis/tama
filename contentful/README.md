@@ -47,13 +47,19 @@ Later migrations run by name, in order, after the model exists:
 npm run cf:migrate -- 02-video-files.cjs       # film uploads on media items
 npm run cf:migrate -- 03-hero-video-files.cjs  # hero film uploads, desktop + phones
 npm run cf:migrate -- 04-simplify-photos.cjs   # photo = image, description, caption
-npm run cf:migrate -- 05-editor-tabs.cjs       # Content / Advanced tabs, page sections
+npm run cf:migrate -- 05-editor-tabs.cjs       # tabs: stored, but hidden on the Free plan
+npm run cf:migrate -- 06-free-plan-layout.cjs  # removes 05's tabs; locks developer fields
 ```
 
-04 and 05 only change what editors see; no entry is touched. The site reads
-a photo's pixel size from the file and works out image-vs-film itself
-(`src/lib/contentful/map.ts`), so those fields are optional and live on the
-Advanced tab.
+04–06 only change what editors see; no entry is touched. The site reads a
+photo's pixel size from the file and works out image-vs-film itself
+(`src/lib/contentful/map.ts`), so those fields are optional.
+
+Field groups (tabs and sections) need a Premium plan, so 06 removes them.
+Developer settings are renamed "Developer: …", moved to the bottom and
+locked. The entry editor doesn't show locked fields at all. Their values
+stay in the API, and migrations and the import still write them. To edit
+one by hand, unlock it under Content model → field → Edit.
 
 Both read `.env.local`. The import checks the space's locales before it
 writes anything: every field is keyed on the locale code, so a space created
