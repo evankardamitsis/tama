@@ -111,14 +111,18 @@ export function link(s: Store, ref: unknown): Link {
 
 export function hero(s: Store, ref: unknown): Hero {
   const e = s.entry(ref);
-  // An uploaded film wins on each device; the URL fields are the fallback
-  // for films still served from the repo.
+  // An uploaded film wins; the URL fields are the fallback for films still
+  // served from the repo. Once a desktop film is uploaded, phones play it
+  // too unless a phone film is uploaded, so an old phone URL never outlives
+  // the film it was cut from.
   const film = (field: string) => {
     const file = e.fields[field] ? s.asset(e.fields[field]).fields.file : undefined;
     return file ? `https:${file.url}` : undefined;
   };
-  const src = film("videoFile") ?? str(e, "videoUrl");
-  const mobileSrc = film("videoMobileFile") ?? str(e, "videoMobileUrl");
+  const desktopUpload = film("videoFile");
+  const src = desktopUpload ?? str(e, "videoUrl");
+  const mobileSrc =
+    film("videoMobileFile") ?? (desktopUpload ? undefined : str(e, "videoMobileUrl"));
   return {
     image: image(s, e.fields.image),
     mobileImage: e.fields.mobileImage ? image(s, e.fields.mobileImage) : undefined,
