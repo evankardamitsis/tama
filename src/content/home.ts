@@ -27,9 +27,20 @@ export const home: HomePage = {
     ],
   },
 
-  /* Logos and article PDFs are still to come from Michalis, in black, for
-     B-Press. The section hides itself while `items` is empty. */
-  press: { heading: "As Seen In", items: [] },
+  /* Black logos on transparent PNG, trimmed to the mark. Articles hosted on
+     the publisher's site are linked there; the rest are PDFs in /public/press. */
+  press: {
+    heading: "As Seen In",
+    items: [
+      { name: "Arquitectura y Diseño", logo: { src: "/images/press/press-arquitectura-diseno.png", alt: "Arquitectura y Diseño", width: 814, height: 240 }, href: "/press/arquitectura-y-diseno-2022.pdf" },
+      { name: "Forbes", logo: { src: "/images/press/press-forbes.png", alt: "Forbes", width: 959, height: 240 }, href: "https://www.forbes.com/sites/pauljebara/2023/04/28/step-inside-villa-tama-the-most-lavish-cycladic-style-estate-on-mykonos/" },
+      { name: "Residence", logo: { src: "/images/press/press-residence.png", alt: "Residence", width: 1154, height: 240 }, href: "/press/residence-traveller-2023.pdf" },
+      { name: "The Greek Foundation", logo: { src: "/images/press/press-the-greek-foundation.png", alt: "The Greek Foundation", width: 145, height: 240 }, href: "https://www.thegreekfoundation.com/architecture/interiors/tama-beachfront-villa-in-mykonos-designed-by-quentin-moyse-orizon-contract" },
+      { name: "Elle Decoration", logo: { src: "/images/press/press-elle-decoration.png", alt: "Elle Decoration", width: 537, height: 240 }, href: "/press/elle-decoration.pdf" },
+      { name: "Vogue", logo: { src: "/images/press/press-vogue.png", alt: "Vogue", width: 938, height: 240 }, href: "https://vogue.com.tr/travel/ilk-defa-gidenler-ya-da-ilk-defaymis-gibi-gormek-isteyenler-icin-mikonosta-24-saat" },
+      { name: "Curator", logo: { src: "/images/press/press-curator.png", alt: "Curator", width: 941, height: 240 }, href: "/press/curator.pdf" },
+    ],
+  },
 
   film: {
     eyebrow: "LIFE AT TAMA",
