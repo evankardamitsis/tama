@@ -16,6 +16,8 @@ type Props = {
   className?: string;
   /** Hide the dot row (useful for two-photo slideshows with arrows only). */
   dots?: boolean;
+  /** Fill the parent's height instead of keeping `ratio`; the parent sets it. */
+  fill?: boolean;
 };
 
 /** Above this many slides the dots give way to a counter. */
@@ -26,7 +28,7 @@ const DOT_LIMIT = 8;
  * touch and keyboard-accessible), with arrows and dots driven off the
  * scroll position. Clicking a slide opens the shared lightbox.
  */
-export function Carousel({ items, ratio = "3/2", perView = 2, className = "", dots = true }: Props) {
+export function Carousel({ items, ratio = "3/2", perView = 2, className = "", dots = true, fill = false }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
@@ -74,13 +76,13 @@ export function Carousel({ items, ratio = "3/2", perView = 2, className = "", do
   const atEnd = active >= items.length - 1;
 
   return (
-    <div className={`relative ${className}`}>
+    <div className={`relative ${fill ? "flex h-full flex-col" : ""} ${className}`}>
       <div
         ref={trackRef}
-        className="-mx-[20px] flex snap-x snap-mandatory gap-[12px] overflow-x-auto px-[20px] pb-[2px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:gap-[20px] sm:px-0"
+        className={`${fill ? "min-h-0 flex-1" : ""} -mx-[20px] flex snap-x snap-mandatory gap-[12px] overflow-x-auto px-[20px] pb-[2px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:gap-[20px] sm:px-0`}
       >
         {items.map((it, i) => (
-          <div key={i} className={`${width} shrink-0 snap-start`} style={{ aspectRatio: ratio }}>
+          <div key={i} className={`${width} shrink-0 snap-start ${fill ? "h-full" : ""}`} style={fill ? undefined : { aspectRatio: ratio }}>
             {it.type === "image" ? (
               <button
                 type="button"
@@ -103,7 +105,7 @@ export function Carousel({ items, ratio = "3/2", perView = 2, className = "", do
       </div>
 
       {items.length > 1 && (
-        <div className="mt-[16px] flex items-center justify-between gap-6">
+        <div className="mt-[16px] flex shrink-0 items-center justify-between gap-6">
           {dots && items.length > DOT_LIMIT ? (
             /* Past a handful of slides a dot row is both useless and wider
                than a phone, so it becomes a counter. */

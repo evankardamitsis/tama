@@ -22,9 +22,10 @@ export const poolBeach: DayPage = {
   introMedia: {
     type: "video",
     video: {
-      src: "/videos/reel-8-beach-2.mp4",
+      // Re-encoded from the 4K master, so it stays sharp.
+      src: "/videos/reel-8-beach-2-hd.mp4",
       poster: {
-        src: "/images/posters/reel-8-beach-2.jpg",
+        src: "/images/posters/reel-8-beach-2-hd.jpg",
         alt: "The sandy beach below the villa, reached by a path through the garden",
         width: 1080,
         height: 1920,

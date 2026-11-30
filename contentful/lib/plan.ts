@@ -303,6 +303,7 @@ export function buildPlan(): Plan {
     daysHeading: site.daysHeading,
     dayCards: site.dayCards.map((c) => p.dayCard(c)),
     galleryCta: p.link(site.galleryCta),
+    backCta: site.backCta ? p.link(site.backCta) : undefined,
   });
 
   /* --- home --- */
@@ -400,8 +401,8 @@ export function buildPlan(): Plan {
     ...p.textBlock(amenities.intro, "intro"),
     groups: amenities.groups.map((g, i) => p.group(g, "amenities", i)),
     mediaLeft: p.media(amenities.media.left),
-    mediaRight: p.media(amenities.media.right),
-    mediaWide: p.media(amenities.media.wide),
+    mediaRight: amenities.media.right ? p.media(amenities.media.right) : undefined,
+    mediaWide: amenities.media.wide ? p.media(amenities.media.wide) : undefined,
     carousel: amenities.carousel.map((i) => p.media(i)),
     cta: p.link(amenities.cta),
   });

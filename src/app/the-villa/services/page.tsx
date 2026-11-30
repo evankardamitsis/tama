@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
-import { ExploreCards } from "@/components/sections/ExploreCards";
 import { Carousel } from "@/components/sections/Carousel";
 import { HoverVideo } from "@/components/sections/HoverVideo";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
+import { ButtonRow } from "@/components/ui/ButtonRow";
 import { Picture } from "@/components/ui/Picture";
 import { Rule } from "@/components/ui/Rule";
 import { Bullets, Paragraphs } from "@/components/ui/Text";
@@ -26,10 +26,6 @@ export default async function ServicesPage() {
   return (
     <main>
       <Hero hero={page.hero} />
-
-      <ExploreCards heading={site.sectionLabel} cards={site.exploreCards} current="services" className="mt-[24px] lg:mt-[43px]" />
-
-      <Rule className="mt-[24px] lg:mt-[49px]" />
 
       <section className="page-container mt-[28px] lg:mt-[55px] flex flex-col gap-[34px] lg:flex-row lg:gap-0">
         {/* Service information — left half */}
@@ -91,10 +87,10 @@ export default async function ServicesPage() {
           <Paragraphs items={page.people.paragraphs ?? []} />
         </Reveal>
 
-        <div className="mt-[28px] lg:mt-[55px] grid grid-cols-2 gap-[16px] sm:grid-cols-3 lg:grid-cols-5 lg:gap-[20px]">
+        <div className="mt-[28px] lg:mt-[55px] grid grid-cols-2 gap-[16px] sm:grid-cols-3 lg:grid-cols-6 lg:gap-[20px]">
           {page.people.members.map((m, i) => (
             <Reveal key={m.name} delay={i === 0 ? 0.1 : 0.15} className="flex flex-col gap-[13px]">
-              <Picture image={m.image} zoom className="aspect-[3/4] w-full" sizes="(min-width: 1024px) 230px, (min-width: 640px) 30vw, 45vw" />
+              <Picture image={m.image} zoom className="aspect-[3/4] w-full" sizes="(min-width: 1024px) 200px, (min-width: 640px) 30vw, 45vw" />
               <p className="t-body">
                 {m.name} · {m.role}
               </p>
@@ -102,12 +98,14 @@ export default async function ServicesPage() {
           ))}
         </div>
 
-        <Reveal delay={0.1} className="mt-[30px] lg:mt-[60px] flex flex-col justify-center gap-[16px] sm:flex-row">
-          {page.people.ctas.map((c) => (
-            <Button key={c.href} href={c.href} variant="outline">
-              {c.label}
-            </Button>
-          ))}
+        <Reveal delay={0.1} className="mt-[30px] lg:mt-[60px]">
+          <ButtonRow back={site.backCta}>
+            {page.people.ctas.map((c) => (
+              <Button key={c.href} href={c.href} variant="outline">
+                {c.label}
+              </Button>
+            ))}
+          </ButtonRow>
         </Reveal>
       </section>
     </main>

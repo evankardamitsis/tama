@@ -166,6 +166,7 @@ expect("siteSettings", {
   daysHeading: f(s, "daysHeading"),
   dayCards: list(f(s, "dayCards")).map((e) => ({ key: f(e, "key"), eyebrow: f(e, "eyebrow"), heading: f(e, "heading"), body: f(e, "body"), href: f(e, "href"), media: media(f(e, "media")) })),
   galleryCta: link(f(s, "galleryCta")),
+  backCta: f(s, "backCta") ? link(f(s, "backCta")) : undefined,
 }, site);
 
 const h = plan.entries.get("page-home")!;
@@ -231,7 +232,11 @@ const am = plan.entries.get("page-amenities")!;
 expect("amenities", {
   hero: hero(f(am, "hero")), intro: textBlock(am, "intro"),
   groups: (f(am, "groups") as unknown[]).map(group),
-  media: { left: media(f(am, "mediaLeft")), right: media(f(am, "mediaRight")), wide: media(f(am, "mediaWide")) },
+  media: {
+    left: media(f(am, "mediaLeft")),
+    right: f(am, "mediaRight") ? media(f(am, "mediaRight")) : undefined,
+    wide: f(am, "mediaWide") ? media(f(am, "mediaWide")) : undefined,
+  },
   carousel: (f(am, "carousel") as unknown[]).map(media),
   cta: link(f(am, "cta")),
 }, amenities);

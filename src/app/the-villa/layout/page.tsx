@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
-import { ExploreCards } from "@/components/sections/ExploreCards";
 import { Accordion } from "@/components/sections/Accordion";
 import { Carousel } from "@/components/sections/Carousel";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
-import { Rule } from "@/components/ui/Rule";
+import { ButtonRow } from "@/components/ui/ButtonRow";
 import { Paragraphs } from "@/components/ui/Text";
 import { getLayoutPage, getSiteSettings } from "@/lib/content";
 
@@ -21,10 +20,6 @@ export default async function LayoutPage() {
   return (
     <main>
       <Hero hero={page.hero} />
-
-      <ExploreCards heading={site.sectionLabel} cards={site.exploreCards} current="layout" className="mt-[24px] lg:mt-[43px]" />
-
-      <Rule className="mt-[24px] lg:mt-[49px]" />
 
       <section className="page-container mt-[28px] lg:mt-[56px]">
         <Reveal className="flex w-full flex-col gap-[13px] lg:w-[49.2%]">
@@ -49,13 +44,15 @@ export default async function LayoutPage() {
       </section>
 
       <section className="page-container mt-[30px] lg:mt-[60px] pb-[30px] lg:pb-[60px]">
-        <Reveal className="flex flex-col justify-center gap-[16px] sm:flex-row">
-          <Button href={page.cta.href} variant="outline">
-            {page.cta.label}
-          </Button>
-          <a href={page.planCta.href} target="_blank" rel="noreferrer" className={planCls}>
-            {page.planCta.label}
-          </a>
+        <Reveal>
+          <ButtonRow back={site.backCta}>
+            <Button href={page.cta.href} variant="outline">
+              {page.cta.label}
+            </Button>
+            <a href={page.planCta.href} target="_blank" rel="noreferrer" className={planCls}>
+              {page.planCta.label}
+            </a>
+          </ButtonRow>
         </Reveal>
       </section>
     </main>

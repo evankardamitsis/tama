@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
-import { ExploreCards } from "@/components/sections/ExploreCards";
 import { Carousel } from "@/components/sections/Carousel";
 import { HoverVideo } from "@/components/sections/HoverVideo";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
-import { Rule } from "@/components/ui/Rule";
+import { ButtonRow } from "@/components/ui/ButtonRow";
 import { Bullets } from "@/components/ui/Text";
 import { getAtAGlancePage, getSiteSettings } from "@/lib/content";
 
@@ -17,10 +16,6 @@ export default async function AtAGlancePage() {
   return (
     <main>
       <Hero hero={page.hero} />
-
-      <ExploreCards heading={site.sectionLabel} cards={site.exploreCards} current="at-a-glance" className="mt-[24px] lg:mt-[43px]" />
-
-      <Rule className="mt-[24px] lg:mt-[49px]" />
 
       <section className="page-container mt-[28px] lg:mt-[55px]">
         <Reveal>
@@ -46,16 +41,21 @@ export default async function AtAGlancePage() {
       {page.film && (
         <section className="page-container mt-[34px] lg:mt-[68px]">
           <Reveal>
-            <HoverVideo item={page.film} className="aspect-[16/9]" sizes="(min-width: 1024px) 1280px, 100vw" />
+            {/* The box takes the film's own shape, so nothing is cropped. */}
+            <div style={{ aspectRatio: `${page.film.video.poster.width} / ${page.film.video.poster.height}` }}>
+              <HoverVideo item={page.film} sizes="(min-width: 1024px) 1280px, 100vw" />
+            </div>
           </Reveal>
         </section>
       )}
 
       <section className="page-container mt-[30px] lg:mt-[60px] pb-[30px] lg:pb-[60px]">
-        <Reveal className="flex justify-center">
-          <Button href={page.cta.href} variant="outline">
-            {page.cta.label}
-          </Button>
+        <Reveal>
+          <ButtonRow back={site.backCta}>
+            <Button href={page.cta.href} variant="outline">
+              {page.cta.label}
+            </Button>
+          </ButtonRow>
         </Reveal>
       </section>
     </main>

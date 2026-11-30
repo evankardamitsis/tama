@@ -2,12 +2,20 @@ import type { AtAGlancePage } from "./types";
 
 export const atAGlance: AtAGlancePage = {
   hero: {
-    // Placeholder: the client's new hero film is pending from Michalis and will replace this still.
+    // Framed low and to the right so the pool and the pergola both show.
     image: {
       src: "/images/081-swimmingpool.jpg",
       alt: "The heated 7 × 15 m pool with sunbeds lining the stone terrace",
       width: 2048,
       height: 1365,
+      position: "60% 100%",
+    },
+    mobileImage: {
+      src: "/images/081-swimmingpool.jpg",
+      alt: "The heated 7 × 15 m pool with sunbeds lining the stone terrace",
+      width: 2048,
+      height: 1365,
+      position: "82% 50%",
     },
   },
   intro: { heading: "At a Glance" },
@@ -52,14 +60,14 @@ export const atAGlance: AtAGlancePage = {
     { type: "image", image: { src: "/images/110-privatebeach.jpg", alt: "The sandy beach below the garden, with sunbeds set out at the water's edge", width: 2048, height: 1365 } },
     { type: "image", image: { src: "/images/tama-77.jpg", alt: "The house and gardens in evening light", width: 2048, height: 1364 } },
   ],
-  // Placeholder for Michalis's new edit — the same film that will replace the header.
+  // 16:9, shown whole: the box takes the film's shape (see the page).
   film: {
     type: "video",
     video: {
-      src: "/videos/reel-6-pool.mp4",
-      poster: { src: "/images/posters/reel-6-pool.jpg", alt: "The pool and the sea beyond, still from the villa film", width: 1080, height: 1920 },
+      src: "/videos/at-a-glance-2026-12.mp4",
+      poster: { src: "/images/posters/at-a-glance-2026-12.jpg", alt: "A tree growing through the floor beside the outdoor dining table", width: 1920, height: 1080 },
     },
-    caption: "Evening by the pool",
+    caption: "Tama at a glance",
   },
   cta: { label: "View the Full Gallery", href: "/gallery" },
 };

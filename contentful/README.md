@@ -49,7 +49,10 @@ npm run cf:migrate -- 03-hero-video-files.cjs  # hero film uploads, desktop + ph
 npm run cf:migrate -- 04-simplify-photos.cjs   # photo = image, description, caption
 npm run cf:migrate -- 05-editor-tabs.cjs       # tabs: stored, but hidden on the Free plan
 npm run cf:migrate -- 06-free-plan-layout.cjs  # removes 05's tabs; locks developer fields
+npm run cf:migrate -- 07-correction-three.cjs  # Go back button; one-film Amenities
 ```
+
+07 adds a field, so follow it with `cf:import -- --apply` to fill it.
 
 04–06 only change what editors see; no entry is touched. The site reads a
 photo's pixel size from the file and works out image-vs-film itself

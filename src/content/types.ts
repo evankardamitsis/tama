@@ -68,6 +68,8 @@ export type SiteSettings = {
   daysHeading: string;
   dayCards: DayCard[];
   galleryCta: Link;
+  /** "Go back" button under the villa and Days at Tama pages; leads home. */
+  backCta?: Link;
 };
 
 export type Hero = {
@@ -182,8 +184,9 @@ export type AmenitiesPage = {
   hero: Hero;
   intro: TextBlock;
   groups: BulletGroup[];
-  /** Two vertical boxes side by side, then a wide one below. */
-  media: { left: GalleryItem; right: GalleryItem; wide: GalleryItem };
+  /** One box beside the bullets. Two more (`right`, `wide`) turn it into
+   *  the older layout: two verticals side by side, then a wide one below. */
+  media: { left: GalleryItem; right?: GalleryItem; wide?: GalleryItem };
   carousel: GalleryItem[];
   cta: Link;
 };

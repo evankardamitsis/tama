@@ -70,6 +70,7 @@ export const services: ServicesPage = {
     { type: "image", image: { src: "/images/dining-outdoor-kitchen-pool-area-2.jpg", alt: "The long dining table under the outdoor kitchen's timber roof", width: 2048, height: 1536 } },
     { type: "image", image: { src: "/images/upper-terrace.jpg", alt: "Teak armchairs on the upper terrace between whitewashed walls", width: 2048, height: 1536 } },
     { type: "image", image: { src: "/images/097-terrace-swimmingpool.jpg", alt: "The pergola dining area on the pool terrace, set for sixteen guests", width: 2048, height: 1365 } },
+    { type: "image", image: { src: "/images/002-drone.jpg", alt: "Aerial view straight down over the pool, loungers and pergola", width: 1821, height: 1365 } },
   ],
   people: {
     eyebrow: "PEOPLE",
@@ -89,6 +90,11 @@ export const services: ServicesPage = {
         name: "Theo",
         role: "Head Chef",
         image: { src: "/images/team-theo.jpg", alt: "Theo, head chef, in the villa kitchen", width: 1364, height: 2048 },
+      },
+      {
+        name: "Stefanos",
+        role: "Assistant Chef",
+        image: { src: "/images/team-stefanos.jpg", alt: "Stefanos, Assistant Chef", width: 1364, height: 2048 },
       },
       {
         name: "Natalie",

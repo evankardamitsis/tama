@@ -20,26 +20,13 @@ export const dining: DayPage = {
       "Breakfast and the preparation of one additional meal, either lunch or dinner, are included each day. Groceries and beverages are charged separately. From lunch by the pool to dinner at sunset, meals are served across Tama's outdoor dining spaces.",
     ],
   },
-  // Placeholder film — Michalis is editing a dedicated dining film to replace it.
-  introMedia: {
-    type: "video",
-    video: {
-      src: "/videos/reel-10-dinner.mp4",
-      poster: {
-        src: "/images/posters/reel-10-dinner.jpg",
-        alt: "Dinner being served at the villa's outdoor table",
-        width: 1080,
-        height: 1920,
-      },
-    },
-    caption: "Dinner service",
-  },
+  // No film beside the intro: the photographs sit there as a slideshow.
   carousel: [
     { type: "image", image: { src: "/images/villa-tama-42.jpg", alt: "A plated course from the villa's kitchen, photographed on the terrace", width: 1364, height: 2048 } },
     { type: "image", image: { src: "/images/villa-tama-44.jpg", alt: "Mezze and seasonal vegetables set out to share", width: 1364, height: 2048 } },
     { type: "image", image: { src: "/images/villa-tama-46.jpg", alt: "Fresh fish prepared on the outdoor barbecue", width: 1364, height: 2048 } },
     { type: "image", image: { src: "/images/villa-tama-48.jpg", alt: "Sushi and sashimi arranged for service", width: 1364, height: 2048 } },
-    { type: "image", image: { src: "/images/tama-86.jpg", alt: "Breakfast laid out on the upper terrace overlooking the sea", width: 1364, height: 2048 } },
+    { type: "image", image: { src: "/images/tama-86.jpg", alt: "Breakfast laid out on the upper terrace overlooking the sea", width: 1364, height: 2048, position: "50% 85%" } },
     { type: "image", image: { src: "/images/lcphotography-07282.jpg", alt: "The dining table on the terrace, dressed for an evening meal", width: 2048, height: 1364 } },
     { type: "image", image: { src: "/images/lcphotography-07288.jpg", alt: "A dessert course served at the table", width: 1364, height: 2048 } },
   ],

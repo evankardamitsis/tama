@@ -25,7 +25,7 @@ const dayCards: DayCard[] = [
       heading: "At the Table",
       body: "Greek and Mediterranean cooking alongside Asian flavours, planned with you before you arrive.",
       href: "/days-at-tama/dining",
-      media: reel("reel-10-dinner", "Dinner being served at the villa's outdoor table", "Dinner service"),
+      media: reel("dining-table-2026-12", "Dishes and glasses on the dinner table as the light fades", "At the table"),
     },
     {
       key: "wellness",
@@ -97,6 +97,7 @@ export const site: SiteSettings = {
   daysHeading: "DAYS AT TAMA",
   dayCards,
   galleryCta: { label: "View the Full Gallery", href: "/gallery" },
+  backCta: { label: "Go Back", href: "/" },
   exploreCards: [
     {
       key: "at-a-glance",

@@ -221,6 +221,7 @@ export function siteSettings(s: Store): SiteSettings {
       };
     }),
     galleryCta: link(s, e.fields.galleryCta),
+    backCta: e.fields.backCta ? link(s, e.fields.backCta) : undefined,
   };
 }
 
@@ -340,8 +341,8 @@ export function amenitiesPage(s: Store): AmenitiesPage {
     groups: refs(e, "groups").map((r) => group(s, r)),
     media: {
       left: media(s, e.fields.mediaLeft),
-      right: media(s, e.fields.mediaRight),
-      wide: media(s, e.fields.mediaWide),
+      right: e.fields.mediaRight ? media(s, e.fields.mediaRight) : undefined,
+      wide: e.fields.mediaWide ? media(s, e.fields.mediaWide) : undefined,
     },
     carousel: refs(e, "carousel").map((r) => media(s, r)),
     cta: link(s, e.fields.cta),

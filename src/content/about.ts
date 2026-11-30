@@ -126,13 +126,16 @@ export const about: AboutPage = {
       role: "HOUSEKEEPER",
       name: "Alma",
       bio: "Cares for the bedrooms and shared spaces each day, ensuring the house always feels fresh, calm and beautifully prepared.",
-      image: { src: "/images/team-alma.jpg", alt: "Alma, housekeeping, inside the main house", width: 1364, height: 2048, position: "50% 30%" },
+      // Framed lower than the others so the TAMA logo on the shirt shows whole;
+      // the original is a close crop, so it cannot be zoomed out further.
+      image: { src: "/images/team-alma.jpg", alt: "Alma, housekeeping, inside the main house", width: 1364, height: 2048, position: "50% 38%" },
     },
     {
       role: "GROUNDS & MAINTENANCE",
       name: "Afrim",
       bio: "Cares for the gardens, outdoor spaces and daily maintenance, keeping the property running smoothly throughout each stay.",
-      image: { src: "/images/team-afrim.jpg", alt: "Afrim, maintenance, in the gardens", width: 1364, height: 2048, position: "50% 30%" },
+      // As Alma: lower, so the logo shows whole.
+      image: { src: "/images/team-afrim.jpg", alt: "Afrim, maintenance, in the gardens", width: 1364, height: 2048, position: "50% 46%" },
     },
   ],
   guestNotes: {

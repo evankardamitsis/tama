@@ -63,23 +63,15 @@ export const amenities: AmenitiesPage = {
       ],
     },
   ],
+  // One vertical film beside the bullets, replacing the three photographs.
   media: {
     left: {
-      type: "image",
-      image: { src: "/images/amenities-minibar.jpg", alt: "The minibar shelves with coffee machine, books and ceramics", width: 1364, height: 2048 },
-    },
-    // Placeholder: Michalis's short gym edit replaces this clip.
-    right: {
       type: "video",
       video: {
-        src: "/videos/reel-1-gym.mp4",
-        poster: { src: "/images/posters/reel-1-gym.jpg", alt: "The fitness room with its Technogym equipment", width: 1080, height: 1920 },
+        src: "/videos/wellness-vertical-2026-12.mp4",
+        poster: { src: "/images/posters/wellness-vertical-2026-12.jpg", alt: "A guest training in the fitness room", width: 1080, height: 1920 },
       },
-      caption: "The indoor gym",
-    },
-    wide: {
-      type: "image",
-      image: { src: "/images/amenities-cinema.jpg", alt: "The private cinema, seating turned towards the screen", width: 2048, height: 1536 },
+      caption: "Wellness at Tama",
     },
   },
   carousel: [

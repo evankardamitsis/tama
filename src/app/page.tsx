@@ -54,10 +54,6 @@ export default async function HomePage() {
 
       <Rule className="mt-[24px] lg:mt-[49px]" />
 
-      {/* PRESS — hides itself until the logos land. */}
-      <Press heading={page.press.heading} items={page.press.items} className="mt-[34px] lg:mt-[62px]" />
-      {page.press.items.length > 0 && <Rule className="mt-[34px] lg:mt-[62px]" />}
-
       {/* LIFE AT TAMA */}
       <FilmBlock film={film} className="mt-[34px] lg:mt-[69px]" />
 
@@ -118,12 +114,16 @@ export default async function HomePage() {
           </div>
           <TextLink link={location.mapsLink} className="mt-[6px] self-start" />
         </Reveal>
-        <Reveal delay={0.2} className="w-full lg:ml-[4.9%] lg:flex lg:w-[45.4%]">
+        <Reveal delay={0.2} className="w-full lg:relative lg:ml-[4.9%] lg:flex lg:w-[45.4%]">
           {location.video ? (
-            /* 16:9 on phones; from lg it stretches to the bottom of the
-               text column so the two sides finish on the same line. */
-            <div className="aspect-[16/9] w-full lg:mt-[24px] lg:aspect-auto lg:h-auto lg:min-h-[320px] lg:flex-1">
-              <HoverVideo item={location.video} autoPlay sizes="(min-width: 1024px) 581px, 100vw" />
+            /* Takes the film's own shape. From lg its height runs from just
+               below the eyebrow to the bottom of the text column, so the two
+               sides finish on the same line; the width follows. */
+            <div
+              className="mx-auto w-full max-w-[400px] lg:absolute lg:top-[24px] lg:bottom-0 lg:right-0 lg:mx-0 lg:w-auto lg:max-w-full"
+              style={{ aspectRatio: `${location.video.video.poster.width} / ${location.video.video.poster.height}` }}
+            >
+              <HoverVideo item={location.video} autoPlay sizes="(min-width: 1024px) 400px, 100vw" />
             </div>
           ) : (
             location.map && <Picture image={location.map} className="aspect-[581/462] w-full" sizes="(min-width: 1024px) 581px, 100vw" />
@@ -137,6 +137,14 @@ export default async function HomePage() {
       <div className="mt-[36px] lg:mt-[71px]">
         <Gallery gallery={senseOfPlace} id="sense-of-place" />
       </div>
+
+      {/* PRESS — below Sense of Place; hides itself until the logos land. */}
+      {page.press.items.length > 0 && (
+        <>
+          <Rule className="mt-[42px] lg:mt-[83px]" />
+          <Press heading={page.press.heading} items={page.press.items} className="mt-[34px] lg:mt-[62px]" />
+        </>
+      )}
 
       <Rule className="mt-[42px] lg:mt-[83px]" />
 
