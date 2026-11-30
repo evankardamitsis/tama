@@ -21,7 +21,7 @@ function ImageTile({ item, onOpen }: { item: Extract<GalleryItem, { type: "image
     <button
       type="button"
       onClick={onOpen}
-      className="img-zoom relative block w-full overflow-hidden text-left"
+      className="img-zoom relative block w-full overflow-hidden bg-bark/[0.06] text-left"
       style={{ aspectRatio: ratio(item) }}
       aria-label={item.caption ?? item.image.alt}
     >
@@ -56,7 +56,9 @@ export function GalleryGrid({ items, featured }: { items: GalleryItem[]; feature
       )}
       <div className="columns-2 gap-[12px] sm:gap-[20px] lg:columns-3">
         {items.map((item, i) => (
-          <Reveal key={i} delay={(i % 3) * 0.08} className="mb-[12px] break-inside-avoid sm:mb-[20px]">
+          // Tiles settle in just before they scroll into view, quickly, so a
+          // fast scroll through the grid never shows empty space.
+          <Reveal key={i} y={10} duration={0.45} early={300} className="mb-[12px] break-inside-avoid sm:mb-[20px]">
             {item.type === "image" ? (
               <ImageTile item={item} onOpen={() => setOpen(i + offset)} />
             ) : (

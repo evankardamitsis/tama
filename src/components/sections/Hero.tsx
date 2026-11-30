@@ -70,7 +70,7 @@ function HeroVideo({
  * The image settles from a slight zoom; the wordmark fades up after it.
  */
 /** Never hold the curtain longer than this, whatever the network does. */
-const PRELOAD_TIMEOUT_MS = 7000;
+const PRELOAD_TIMEOUT_MS = 2500;
 
 export function Hero({ hero, size = "page", brand = "TAMA" }: Props) {
   const reduce = useReducedMotion();
