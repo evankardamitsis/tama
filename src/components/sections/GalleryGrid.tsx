@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useState } from "react";
-import { Reveal } from "@/components/motion/Reveal";
+import { PHOTO, Reveal } from "@/components/motion/Reveal";
 import { Lightbox } from "./Lightbox";
 import { VideoTile } from "./VideoTile";
 import type { GalleryItem } from "@/content/types";
@@ -58,7 +58,7 @@ export function GalleryGrid({ items, featured }: { items: GalleryItem[]; feature
         {items.map((item, i) => (
           // Tiles settle in just before they scroll into view, quickly, so a
           // fast scroll through the grid never shows empty space.
-          <Reveal key={i} y={10} duration={0.45} early={300} className="mb-[12px] break-inside-avoid sm:mb-[20px]">
+          <Reveal key={i} {...PHOTO} className="mb-[12px] break-inside-avoid sm:mb-[20px]">
             {item.type === "image" ? (
               <ImageTile item={item} onOpen={() => setOpen(i + offset)} />
             ) : (

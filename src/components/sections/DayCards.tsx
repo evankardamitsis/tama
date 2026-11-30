@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Picture, coverFallback } from "@/components/ui/Picture";
 import { Arrow } from "@/components/ui/ArrowLink";
-import { Reveal } from "@/components/motion/Reveal";
+import { PHOTO, Reveal } from "@/components/motion/Reveal";
 import { HoverVideo } from "./HoverVideo";
 import type { DayCard } from "@/content/types";
 
@@ -18,8 +18,8 @@ export function DayCards({ heading, cards, className = "" }: { heading: string; 
         <p className="t-eyebrow">{heading}</p>
       </Reveal>
       <div className="mt-[24px] grid grid-cols-1 gap-[22px] md:grid-cols-3 lg:mt-[34px]">
-        {cards.map((c, i) => (
-          <Reveal key={c.key} delay={i * 0.12}>
+        {cards.map((c) => (
+          <Reveal key={c.key} {...PHOTO}>
             <Link href={c.href} className="group flex flex-col gap-[27px]">
               <div className="aspect-[412/544] w-full">
                 {c.media.type === "image" ? (

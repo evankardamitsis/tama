@@ -6,7 +6,7 @@ import { Lightbox } from "./Lightbox";
 import { VideoTile } from "./VideoTile";
 import type { GalleryItem, Link } from "@/content/types";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/motion/Reveal";
+import { PHOTO, Reveal } from "@/components/motion/Reveal";
 
 /* Figma "GALLERY" collage, px within a 1280 × 1585 box (x 80, y 2624).
    Slot shapes, in order — content should be ordered to match, or portraits
@@ -53,7 +53,7 @@ export function Gallery({ gallery, id = "gallery" }: { gallery: CollageContent; 
           return (
             <Reveal
               key={key}
-              delay={(i % 3) * 0.1}
+              {...PHOTO}
               className="absolute"
               style={{
                 left: pct(r.x, CANVAS.w),
@@ -81,7 +81,7 @@ export function Gallery({ gallery, id = "gallery" }: { gallery: CollageContent; 
           const wide = it.type === "image" && it.image.width > it.image.height;
           const key = it.type === "image" ? it.image.src : it.video.src;
           return (
-            <Reveal key={key} delay={(i % 2) * 0.08} className={wide ? "col-span-2" : ""}>
+            <Reveal key={key} {...PHOTO} className={wide ? "col-span-2" : ""}>
               {it.type === "image" ? (
                 <button type="button" onClick={() => setOpen(i)} aria-label={it.image.alt} className="block w-full">
                   <Picture

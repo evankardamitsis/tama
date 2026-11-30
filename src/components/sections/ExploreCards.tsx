@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Picture } from "@/components/ui/Picture";
 import { Arrow } from "@/components/ui/ArrowLink";
-import { Reveal } from "@/components/motion/Reveal";
+import { PHOTO, Reveal } from "@/components/motion/Reveal";
 import type { ExploreCard, ExploreCardKey } from "@/content/types";
 
 type Props = {
@@ -24,7 +24,7 @@ export function ExploreCards({ heading, cards, current, className = "" }: Props)
         <p className="t-eyebrow">{heading}</p>
       </Reveal>
       <div className="mt-[24px] -mx-[20px] flex snap-x snap-mandatory gap-[16px] overflow-x-auto px-[20px] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-[20px] sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
-        {cards.map((c, i) => {
+        {cards.map((c) => {
           const inner = (
             <>
               <Picture
@@ -41,7 +41,7 @@ export function ExploreCards({ heading, cards, current, className = "" }: Props)
           );
           const cls = "group block bg-bark p-[14px] pb-0";
           return (
-            <Reveal key={c.key} delay={i * 0.1} className="w-[240px] shrink-0 snap-start sm:w-auto">
+            <Reveal key={c.key} {...PHOTO} className="w-[240px] shrink-0 snap-start sm:w-auto">
               {c.key === current ? (
                 <div className={cls} aria-current="page">
                   {inner}

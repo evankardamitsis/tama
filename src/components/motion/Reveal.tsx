@@ -19,6 +19,10 @@ type Props = {
   early?: number;
 };
 
+/** For photos and films: settle in just before they reach the screen, quickly,
+ *  so scrolling never shows an empty box. Spread onto a Reveal. */
+export const PHOTO = { y: 10, duration: 0.45, early: 300 } as const;
+
 /** Fades and lifts content into place the first time it scrolls into view. */
 export function Reveal({ children, className, style, delay = 0, y = 18, duration = DUR.base, early }: Props) {
   const reduce = useReducedMotion();

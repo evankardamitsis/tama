@@ -7,7 +7,7 @@ import { Carousel } from "@/components/sections/Carousel";
 import { FilmBlock } from "@/components/sections/FilmBlock";
 import { HoverVideo } from "@/components/sections/HoverVideo";
 import { InquiryForm } from "@/components/sections/InquiryForm";
-import { Reveal } from "@/components/motion/Reveal";
+import { PHOTO, Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
 import { Rule } from "@/components/ui/Rule";
@@ -67,7 +67,7 @@ export default async function HomePage() {
           <Paragraphs items={team.paragraphs ?? []} className="w-full lg:w-[68.7%]" />
           {team.link && <TextLink link={team.link} />}
         </Reveal>
-        <Reveal delay={0.15} className="w-full lg:w-[50.8%]">
+        <Reveal {...PHOTO} className="w-full lg:w-[50.8%]">
           <Picture image={team.image} zoom className="aspect-[650/434] w-full" sizes="(min-width: 1024px) 650px, 100vw" />
         </Reveal>
       </section>
@@ -80,7 +80,7 @@ export default async function HomePage() {
           <p className="t-eyebrow">{property.eyebrow}</p>
           <h2 className="t-h2">{property.heading}</h2>
         </Reveal>
-        <Reveal delay={0.1} className="mt-[24px] lg:mt-[38px]">
+        <Reveal {...PHOTO} className="mt-[24px] lg:mt-[38px]">
           <Carousel items={property.items} ratio="3/2" perView={2} />
         </Reveal>
         <Reveal className="mt-[28px] lg:mt-[44px] flex justify-center">
@@ -114,7 +114,7 @@ export default async function HomePage() {
           </div>
           <TextLink link={location.mapsLink} className="mt-[6px] self-start" />
         </Reveal>
-        <Reveal delay={0.2} className="w-full lg:relative lg:ml-[4.9%] lg:flex lg:w-[45.4%]">
+        <Reveal {...PHOTO} className="w-full lg:relative lg:ml-[4.9%] lg:flex lg:w-[45.4%]">
           {location.video ? (
             /* Takes the film's own shape. From lg its height runs from just
                below the eyebrow to the bottom of the text column, so the two
@@ -154,7 +154,7 @@ export default async function HomePage() {
           <SectionHeading eyebrow={enquiries.eyebrow} heading={enquiries.heading} className="lg:w-[49.1%]" />
         </Reveal>
         <div className="mt-[30px] lg:mt-[60px] flex flex-col gap-8 lg:flex-row lg:gap-0">
-          <Reveal className="w-full lg:w-[46.1%]">
+          <Reveal {...PHOTO} className="w-full lg:w-[46.1%]">
             <Picture image={enquiries.image} className="aspect-[590/635] w-full" sizes="(min-width: 1024px) 590px, 100vw" />
           </Reveal>
           <Reveal delay={0.15} className="flex w-full flex-col lg:ml-[4.7%] lg:w-[49.2%]">

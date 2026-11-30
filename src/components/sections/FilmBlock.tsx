@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import Image from "next/image";
-import { Reveal } from "@/components/motion/Reveal";
+import { PHOTO, Reveal } from "@/components/motion/Reveal";
 import { Lightbox } from "./Lightbox";
 import { Paragraphs } from "@/components/ui/Text";
 import type { HomePage } from "@/content/types";
@@ -37,7 +37,7 @@ export function FilmBlock({ film, className = "" }: { film: HomePage["film"]; cl
           </button>
         </Reveal>
 
-        <Reveal delay={0.15} className="w-full lg:w-[50.8%]">
+        <Reveal {...PHOTO} className="w-full lg:w-[50.8%]">
           <button
             type="button"
             onClick={() => setOpen(true)}
