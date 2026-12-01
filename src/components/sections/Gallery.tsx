@@ -29,7 +29,11 @@ const pct = (n: number, of: number) => `${((n / of) * 100).toFixed(4)}%`;
 
 type CollageContent = { eyebrow: string; heading: string; items: GalleryItem[]; cta: Link };
 
-export function Gallery({ gallery, id = "gallery" }: { gallery: CollageContent; id?: string }) {
+/**
+ * `phoneLimit` keeps the phone grid short: the first few items, then the
+ * button through to the full gallery (the desktop collage is unaffected).
+ */
+export function Gallery({ gallery, id = "gallery", phoneLimit }: { gallery: CollageContent; id?: string; phoneLimit?: number }) {
   const [open, setOpen] = useState<number | null>(null);
   const close = useCallback(() => setOpen(null), []);
   const items: GalleryItem[] = gallery.items.map((it) => (it.type === "image" ? { ...it, image: coverFallback(it.image) } : it));
@@ -77,7 +81,7 @@ export function Gallery({ gallery, id = "gallery" }: { gallery: CollageContent; 
       {/* Phones: two columns, but a landscape photo takes the full width
           rather than being cropped to a portrait tile. */}
       <div className="mt-[31px] grid grid-cols-2 gap-[12px] md:hidden">
-        {gallery.items.map((it, i) => {
+        {gallery.items.slice(0, phoneLimit).map((it, i) => {
           const wide = it.type === "image" && it.image.width > it.image.height;
           const key = it.type === "image" ? it.image.src : it.video.src;
           return (

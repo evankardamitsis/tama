@@ -38,6 +38,19 @@ const dayCards: DayCard[] = [
     },
   ];
 
+const VILLA = [
+  { label: "At a Glance", href: "/the-villa/at-a-glance" },
+  { label: "Layout & Bedrooms", href: "/the-villa/layout" },
+  { label: "Amenities", href: "/the-villa/amenities" },
+  { label: "Services", href: "/the-villa/services" },
+];
+const DAYS = [
+  { label: "Pool & Beach", href: "/days-at-tama/pool-beach" },
+  { label: "Dining", href: "/days-at-tama/dining" },
+  { label: "Wellness & Fitness", href: "/days-at-tama/wellness" },
+];
+const MEET_THE_TEAM = { label: "Meet the Team", href: "/about#team" };
+
 export const site: SiteSettings = captioned({
   brand: "TAMA",
   nav: {
@@ -47,15 +60,16 @@ export const site: SiteSettings = captioned({
     ],
     right: [{ label: "ENQUIRE", href: "/#enquiries" }],
   },
+  /* Main menu (Chris, Dec 2026): every page reachable from anywhere, with
+     the villa and day pages listed directly — on phones the swipeable cards
+     alone did not make Amenities or Services easy to find. */
   menu: [
-    { label: "THE VILLA", href: "/the-villa/at-a-glance" },
-    // Chris: "No need I guess to have this in the burger menu" — the three
-    // Days at Tama pages are reached from the homepage cards and the strip
-    // on each of those pages. Still listed in the footer.
+    { label: "THE VILLA", href: "/the-villa/at-a-glance", children: VILLA },
+    { label: "DAYS AT TAMA", href: "/days-at-tama/pool-beach", children: DAYS },
     { label: "GALLERY", href: "/gallery" },
-    { label: "ABOUT TAMA", href: "/about" },
-    { label: "PRESS", href: "/press" },
     { label: "LOCATION", href: "/#location" },
+    { label: "ABOUT TAMA", href: "/about", children: [MEET_THE_TEAM] },
+    { label: "PRESS", href: "/press" },
     { label: "ENQUIRE", href: "/#enquiries" },
   ],
   contact: {
@@ -72,18 +86,42 @@ export const site: SiteSettings = captioned({
     ],
     whatsappLine: "or contact us on WhatsApp",
     menuHeading: "MENU",
+    /* Every public page, in groups (Chris, Dec 2026). Each group is a link:
+       its label is the heading, its sub-links are the list. */
     menuLinks: [
-      { label: "THE VILLA", href: "/the-villa/at-a-glance" },
-      { label: "DAYS AT TAMA", href: "/days-at-tama/pool-beach" },
-      { label: "GALLERY", href: "/gallery" },
-      { label: "ABOUT TAMA", href: "/about" },
-      { label: "PRESS", href: "/press" },
+      { label: "THE VILLA", href: "/the-villa/at-a-glance", children: VILLA },
+      { label: "DAYS AT TAMA", href: "/days-at-tama/pool-beach", children: DAYS },
+      {
+        label: "EXPLORE",
+        href: "/gallery",
+        children: [
+          { label: "Gallery", href: "/gallery" },
+          { label: "Sense of Place", href: "/gallery#sense-of-place" },
+          { label: "Location", href: "/#location" },
+        ],
+      },
+      {
+        label: "ABOUT TAMA",
+        href: "/about",
+        children: [{ label: "About Tama", href: "/about" }, MEET_THE_TEAM, { label: "Press", href: "/press" }],
+      },
+      {
+        label: "PLAN YOUR STAY",
+        href: "/#enquiries",
+        children: [
+          { label: "Enquire", href: "/#enquiries" },
+          { label: "Email", href: "mailto:info@tamamykonos.com" },
+          { label: "WhatsApp", href: "https://wa.me/306986744889", external: true },
+          { label: "Phone", href: "tel:+306986744889" },
+        ],
+      },
     ],
     followHeading: "FOLLOW US",
+    /* From the previous tamamykonos.com. No YouTube channel was linked
+       there; add one here when there is a Tama channel. */
     socialLinks: [
-      { label: "Instagram", href: "https://instagram.com", external: true },
-      { label: "Facebook", href: "https://facebook.com", external: true },
-      { label: "Youtube", href: "https://youtube.com", external: true },
+      { label: "Instagram", href: "https://www.instagram.com/tama_mykonos/", external: true },
+      { label: "Facebook", href: "https://www.facebook.com/TamaMykonos", external: true },
     ],
     copyright: "COPYRIGHT © 2026 – VILLA TAMA – ALL RIGHT RESERVED",
     credit: {

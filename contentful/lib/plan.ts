@@ -114,10 +114,18 @@ export class Plan {
   }
 
   link(l: LinkT): Ref {
+    // A link with sub-links is its own entry: "ABOUT TAMA" in the menu and
+    // the "ABOUT TAMA" footer group share a label and path but not children.
+    const kids = l.children?.length ? [l.children.map((c) => `${c.label} ${c.href}`).join("|")] : [];
     return this.add({
-      id: id("link", l.label, l.href),
+      id: id("link", l.label, l.href, ...kids),
       contentType: "link",
-      fields: { label: l.label, href: l.href, external: Boolean(l.external) },
+      fields: {
+        label: l.label,
+        href: l.href,
+        external: Boolean(l.external),
+        children: l.children?.length ? l.children.map((c) => this.link(c)) : undefined,
+      },
     });
   }
 

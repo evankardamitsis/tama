@@ -52,6 +52,7 @@ npm run cf:migrate -- 06-free-plan-layout.cjs  # removes 05's tabs; locks develo
 npm run cf:migrate -- 07-correction-three.cjs  # Go back button; one-film Amenities
 npm run cf:migrate -- 08-film-thumbnails.cjs   # names a film's thumbnail field
 npm run cf:migrate -- 09-press-page.cjs        # headline, issue and picture per press item
+npm run cf:migrate -- 10-link-children.cjs     # sub-links: menu pages and footer groups
 ```
 
 07 adds a field, so follow it with `cf:import -- --apply` to fill it.

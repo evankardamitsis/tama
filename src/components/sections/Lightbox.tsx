@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect } from "react";
+import { useEffect, useRef, type TouchEvent } from "react";
 import { DUR, EASE } from "@/components/motion/easing";
 import { Icon } from "@/components/ui/Icon";
 import { cdnImage } from "@/lib/cdnImage";
@@ -39,6 +39,30 @@ export function Lightbox({
 
   const item = index === null ? null : items[index];
 
+  /* Phones: swipe left or right to step. A swipe ends with a tap on the
+     backdrop as far as the browser is concerned, which would close the
+     viewer, so the tap right after a swipe is ignored. */
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+  const onTouchStart = (e: TouchEvent) => {
+    if (e.touches.length !== 1) return (touch.current = null);
+    touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const start = touch.current;
+    touch.current = null;
+    if (!start || items.length < 2) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    swiped.current = true;
+    window.setTimeout(() => (swiped.current = false), 400);
+    onStep(dx < 0 ? 1 : -1);
+  };
+  const onBackdrop = () => {
+    if (!swiped.current) onClose();
+  };
+
   return (
     <AnimatePresence>
       {item && (
@@ -52,7 +76,9 @@ export function Lightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: DUR.fast, ease: EASE }}
-          onClick={onClose}
+          onClick={onBackdrop}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
         >
           <button
             type="button"
@@ -72,7 +98,7 @@ export function Lightbox({
                   e.stopPropagation();
                   onStep(-1);
                 }}
-                className="absolute left-[8px] top-1/2 hidden -translate-y-1/2 p-4 t-h2 transition-opacity duration-300 hover:opacity-60 lg:block"
+                className="absolute bottom-[4px] left-[8px] z-[1] p-4 t-h2 transition-opacity duration-300 hover:opacity-60 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2"
               >
                 ←
               </button>
@@ -83,7 +109,7 @@ export function Lightbox({
                   e.stopPropagation();
                   onStep(1);
                 }}
-                className="absolute right-[8px] top-1/2 hidden -translate-y-1/2 p-4 t-h2 transition-opacity duration-300 hover:opacity-60 lg:block"
+                className="absolute bottom-[4px] right-[8px] z-[1] p-4 t-h2 transition-opacity duration-300 hover:opacity-60 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2"
               >
                 →
               </button>

@@ -133,7 +133,9 @@ export default async function HomePage() {
 
       {/* SENSE OF PLACE — not in the menu, by request. */}
       <div className="mt-[36px] lg:mt-[71px]">
-        <Gallery gallery={senseOfPlace} id="sense-of-place" />
+        {/* Phones: the first three, then through to the gallery, so Press,
+            the enquiry form and the footer are not a long scroll away. */}
+        <Gallery gallery={senseOfPlace} id="sense-of-place" phoneLimit={3} />
       </div>
 
       {/* PRESS — below Sense of Place; hides itself until the logos land. */}

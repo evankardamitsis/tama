@@ -18,7 +18,13 @@ export type ImageAsset = {
   position?: string;
 };
 
-export type Link = { label: string; href: string; external?: boolean };
+export type Link = {
+  label: string;
+  href: string;
+  external?: boolean;
+  /** Sub-links: the pages under a menu item, or the links in a footer group. */
+  children?: Link[];
+};
 
 /* --------------------------- Explore (The Villa) ------------------------ */
 

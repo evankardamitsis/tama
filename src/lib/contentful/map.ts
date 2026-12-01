@@ -106,7 +106,13 @@ export function media(s: Store, ref: unknown): GalleryItem {
 
 export function link(s: Store, ref: unknown): Link {
   const e = s.entry(ref);
-  return { label: str(e, "label")!, href: str(e, "href")!, external: bool(e, "external") || undefined };
+  const children = refs(e, "children").map((r) => link(s, r));
+  return {
+    label: str(e, "label")!,
+    href: str(e, "href")!,
+    external: bool(e, "external") || undefined,
+    ...(children.length && { children }),
+  };
 }
 
 export function hero(s: Store, ref: unknown): Hero {

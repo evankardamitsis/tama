@@ -41,25 +41,39 @@ export function MenuOverlay({ open, onClose, links, brand }: Props) {
           type="button"
           aria-label="Close menu"
           onClick={onClose}
-          className="absolute right-[16px] top-[16px] flex h-[19px] w-[18px] items-center justify-center"
+          className="absolute right-[16px] top-[16px] z-[1] flex h-[19px] w-[18px] items-center justify-center"
         >
           <Icon src="/icons/close.svg" width={18} height={19} />
         </button>
-        <ul className="absolute left-[55px] top-[91px] flex w-[200px] flex-col gap-[26px]">
-          {links.map((l, i) => (
-            <motion.li
-              key={l.label}
-              className="h-[33px]"
-              initial={false}
-              animate={open ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
-              transition={{ duration: DUR.fast, ease: EASE, delay: open ? 0.12 + i * 0.05 : 0 }}
-            >
-              <NavLink href={l.href} onClick={onClose} className="t-h2 link-line text-bark">
-                {l.label}
-              </NavLink>
-            </motion.li>
-          ))}
-        </ul>
+        {/* Scrolls on short phones: with the villa and day pages listed the
+            menu is taller than some screens. */}
+        <div className="h-full overflow-y-auto overscroll-contain pb-[48px] pl-[55px] pr-[24px] pt-[91px]">
+          <ul className="flex flex-col gap-[22px]">
+            {links.map((l, i) => (
+              <motion.li
+                key={l.label}
+                initial={false}
+                animate={open ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
+                transition={{ duration: DUR.fast, ease: EASE, delay: open ? 0.12 + i * 0.05 : 0 }}
+              >
+                <NavLink href={l.href} onClick={onClose} className="t-h2 link-line text-bark">
+                  {l.label}
+                </NavLink>
+                {l.children && (
+                  <ul className="mt-[10px] flex flex-col gap-[8px]">
+                    {l.children.map((c) => (
+                      <li key={c.href}>
+                        <NavLink href={c.href} onClick={onClose} className="t-nav link-line text-bark/75 hover:text-bark">
+                          {c.label}
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </motion.li>
+            ))}
+          </ul>
+        </div>
         <span className="sr-only">{brand}</span>
       </nav>
     </div>

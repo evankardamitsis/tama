@@ -72,9 +72,15 @@ function media(ref: unknown): unknown {
   };
 }
 
-function link(ref: unknown) {
+function link(ref: unknown): Record<string, unknown> {
   const e = entry(ref);
-  return { label: f(e, "label"), href: f(e, "href"), external: f(e, "external") || undefined };
+  const children = list(f(e, "children")).map((c) => link({ $entry: c.id }));
+  return {
+    label: f(e, "label"),
+    href: f(e, "href"),
+    external: f(e, "external") || undefined,
+    ...(children.length && { children }),
+  };
 }
 
 function hero(ref: unknown) {

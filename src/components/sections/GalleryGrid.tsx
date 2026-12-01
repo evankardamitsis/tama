@@ -47,8 +47,17 @@ function ImageTile({ item, onOpen }: { item: Extract<GalleryItem, { type: "image
 
 /* -------------------------------- Grid ---------------------------------- */
 
-/** Masonry columns in lightbox order; images zoom on hover, videos autoplay on hover. */
+/** Items shown in each section on phones and tablets before "Show all". */
+const COMPACT = 8;
+
+/**
+ * Masonry columns in lightbox order; images zoom on hover, videos autoplay on hover.
+ * Below lg each section starts short, so the Sense of Place section is a few
+ * swipes away rather than a long scroll; the lightbox always has everything.
+ */
 export function GalleryGrid({ items, featured }: { items: GalleryItem[]; featured?: GalleryItem }) {
+  const [expanded, setExpanded] = useState(false);
+  const compact = !expanded && items.length > COMPACT + 2;
   const all = featured ? [featured, ...items] : items;
   const offset = featured ? 1 : 0;
   const [open, setOpen] = useState<number | null>(null);
@@ -73,7 +82,7 @@ export function GalleryGrid({ items, featured }: { items: GalleryItem[]; feature
           the hidden one's images are lazy, so they never load. */}
       {([2, 3] as const).map((count) => (
         <div key={count} className={`gap-[12px] sm:gap-[20px] ${count === 2 ? "flex lg:hidden" : "hidden lg:flex"}`}>
-          {masonry(items, count).map((col, c) => (
+          {masonry(count === 2 && compact ? items.slice(0, COMPACT) : items, count).map((col, c) => (
             <div key={c} className="flex min-w-0 flex-1 flex-col gap-[12px] sm:gap-[20px]">
               {col.map((i) => {
                 const item = items[i];
@@ -93,6 +102,17 @@ export function GalleryGrid({ items, featured }: { items: GalleryItem[]; feature
           ))}
         </div>
       ))}
+      {compact && (
+        <div className="mt-[24px] flex justify-center lg:hidden">
+          <button
+            type="button"
+            onClick={() => setExpanded(true)}
+            className="inline-flex h-[44px] items-center rounded-[32px] border border-bark px-[22px] font-angie text-[16px] text-bark transition-colors duration-500 hover:bg-bark hover:text-white"
+          >
+            Show all {all.length}
+          </button>
+        </div>
+      )}
       <Lightbox items={all} index={open} onClose={close} onStep={step} />
     </>
   );
