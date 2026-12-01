@@ -1,5 +1,12 @@
 "use server";
 
+import { enquiryEmail, type Enquiry } from "@/lib/enquiryEmail";
+
+/* Absolute links in the email (the logo, the site) need the live domain. */
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://tamamykonos.com");
+
 export type InquiryState = { status: "idle" | "success" | "error"; message?: string; note?: string };
 
 const REQUIRED = ["Please add your full name.", "Please add an email address.", "Please choose how you are enquiring."];
@@ -9,8 +16,6 @@ const THANKS: InquiryState = {
   message: "Thank you for your enquiry. Our team will be in touch to discuss your stay.",
   note: "Your enquiry does not confirm a reservation.",
 };
-
-const esc = (v: string) => v.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /**
  * Emails the enquiry to the villa's inbox through Resend, with the guest's
@@ -24,20 +29,12 @@ const esc = (v: string) => v.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
  *
  * Returns false when it is not configured or the send failed.
  */
-async function sendEnquiry(rows: [string, string][], replyTo: string, guest: string): Promise<boolean> {
+async function sendEnquiry(enquiry: Enquiry): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.ENQUIRY_TO?.split(",").map((s) => s.trim()).filter(Boolean);
   if (!key || !to?.length) return false;
 
-  const shown = rows.filter(([, v]) => v);
-  const text = shown.map(([k, v]) => `${k}: ${v}`).join("\n");
-  const html =
-    `<table cellpadding="6" style="font-family:sans-serif;font-size:14px;border-collapse:collapse">` +
-    shown
-      .map(([k, v]) => `<tr><td style="color:#777;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`)
-      .join("") +
-    `</table>`;
-
+  const { subject, text, html } = enquiryEmail(enquiry, SITE_URL);
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -45,8 +42,8 @@ async function sendEnquiry(rows: [string, string][], replyTo: string, guest: str
       body: JSON.stringify({
         from: process.env.ENQUIRY_FROM || "Villa Tama <enquiries@tamamykonos.com>",
         to,
-        reply_to: replyTo,
-        subject: `New enquiry from ${guest}`,
+        reply_to: enquiry.email,
+        subject,
         text,
         html,
       }),
@@ -94,26 +91,17 @@ export async function submitInquiry(_prev: InquiryState, formData: FormData): Pr
   // the sender learns nothing, but do not pass it on.
   if (honeypot) return THANKS;
 
-  const dates = undecided
-    ? "Not yet decided"
-    : `${arrival} to ${departure}${flexible ? " (flexible)" : ""}`;
-  const rows: [string, string][] = [
-    ["Name", name],
-    ["Email", email],
-    ["Phone", phone],
-    ["Enquiring as", enquiringAs],
-    ["Agency", agency],
-    ["Dates", dates],
-    ["Adults", adults],
-    ["Children", children],
-    ["Message", message],
-  ];
+  const enquiry: Enquiry = {
+    name, email, phone, enquiringAs, agency,
+    arrival, departure, flexible, undecided,
+    adults, children, message,
+  };
 
-  if (await sendEnquiry(rows, email, name)) return THANKS;
+  if (await sendEnquiry(enquiry)) return THANKS;
 
   // Not configured, or the send failed: keep it in the server log so it is
   // not lost outright, and tell the guest how to reach the team instead.
-  console.info("[enquiry]", Object.fromEntries(rows));
+  console.info("[enquiry]", { ...enquiry, message: message.slice(0, 500) });
   if (process.env.RESEND_API_KEY) {
     return fail("Sorry, your enquiry could not be sent just now. Please try again in a moment, or email us at info@tamamykonos.com.");
   }
