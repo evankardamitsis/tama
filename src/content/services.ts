@@ -52,7 +52,7 @@ export const services: ServicesPage = captioned({
       type: "video",
       video: {
         src: "/videos/reel-10-dinner.mp4",
-        poster: { src: "/images/posters/reel-10-dinner.jpg", alt: "Dinner being served at the villa's outdoor table", width: 1080, height: 1920 },
+        poster: { src: "/images/posters/reel-10-dinner-serving.jpg", alt: "Chef Theo serving dinner at the outdoor table at sunset", width: 1080, height: 1920 },
       },
       caption: "Dinner service",
     },

@@ -41,8 +41,8 @@ export const dining: DayPage = captioned({
         "He knows the house and its rhythm instinctively. Warm and always smiling, Theo brings an easy, attentive presence to every stay.",
       ],
       media: [
-        { type: "image", image: { src: "/images/team-theo.jpg", alt: "Theo, head chef, in the villa kitchen", width: 1364, height: 2048 } },
-        { type: "image", image: { src: "/images/chef-theo-2.jpg", alt: "Chef Theo at work, plating a course", width: 1364, height: 2048 } },
+        { type: "image", image: { src: "/images/team-theo.jpg", alt: "Theo, head chef, in the villa kitchen", width: 1364, height: 2048, position: "50% 30%" } },
+        { type: "image", image: { src: "/images/chef-theo-2.jpg", alt: "Chef Theo at work, plating a course", width: 1364, height: 2048, position: "50% 15%" } },
       ],
     },
     {

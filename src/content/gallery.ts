@@ -13,11 +13,11 @@ import { home } from "./home";
  */
 
 
-const film = (slug: string, caption: string, alt: string, width = 1080, height = 1920): GalleryItem => ({
+const film = (slug: string, caption: string, alt: string, poster = slug, width = 1080, height = 1920): GalleryItem => ({
   type: "video",
   video: {
     src: `/videos/${slug}.mp4`,
-    poster: { src: `/images/posters/${slug}.jpg`, alt, width, height },
+    poster: { src: `/images/posters/${poster}.jpg`, alt, width, height },
   },
   caption,
 });
@@ -30,7 +30,7 @@ const PROPERTY_FILMS: GalleryItem[] = [
   film("reel-2-pool", "The heated pool", "The heated pool — still from the film"),
   film("reel-4-living-room", "The living room", "The living room — still from the film"),
   film("reel-3-massage", "The massage room", "The massage room — still from the film"),
-  film("reel-10-dinner", "Dinner service", "Dinner being served at the villa's outdoor table"),
+  film("reel-10-dinner", "Dinner service", "Chef Theo serving dinner at the outdoor table at sunset", "reel-10-dinner-serving"),
   film("reel-14-terrace", "The terrace at golden hour", "The terrace at golden hour — still from the film"),
   film("reel-6-pool", "Evening by the pool", "The pool and the sea beyond, still from the villa film"),
   film("reel-1-gym", "The indoor gym", "The fitness room with its Technogym equipment"),
