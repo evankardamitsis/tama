@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useRef, useState, type FormEvent } from "react";
 import { submitInquiry, type InquiryState } from "@/app/actions/inquiry";
 import type { HomePage, SiteSettings } from "@/content/types";
 
@@ -32,12 +32,31 @@ function Check({ name, children }: { name: string; children: React.ReactNode }) 
 
 /** Underlined fields on the sand background, matching the Figma form. */
 export function InquiryForm({ enquiries, contact }: Props) {
-  const [state, action, pending] = useActionState(submitInquiry, initial);
   const [role, setRole] = useState("");
   const [undecided, setUndecided] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+  const [state, action, pending] = useActionState(async (prev: InquiryState, data: FormData) => {
+    const result = await submitInquiry(prev, data);
+    // Clear the form only once the enquiry has gone.
+    if (result.status === "success") {
+      form.current?.reset();
+      setRole("");
+      setUndecided(false);
+    }
+    return result;
+  }, initial);
+
+  /* Sent by hand rather than through <form action>, which empties every
+     field after each attempt, so a guest who missed one field would lose
+     everything they typed. */
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    startTransition(() => action(data));
+  };
 
   return (
-    <form action={action} className="relative flex w-full flex-col" noValidate>
+    <form ref={form} onSubmit={submit} className="relative flex w-full flex-col" noValidate>
       <label className="mb-[24px] block">
         <span className={label}>Full name</span>
         <input type="text" name="name" autoComplete="name" required className={`${field} ${line}`} />

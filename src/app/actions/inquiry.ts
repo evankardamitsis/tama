@@ -1,6 +1,7 @@
 "use server";
 
-import { enquiryEmail, type Enquiry } from "@/lib/enquiryEmail";
+import { enquiryEmail, guestEmail, LOGO_CID, LOGO_PNG_BASE64, type Enquiry } from "@/lib/enquiryEmail";
+import { getSiteSettings } from "@/lib/content";
 
 /* Absolute links in the email (the logo, the site) need the live domain. */
 const SITE_URL =
@@ -17,41 +18,39 @@ const THANKS: InquiryState = {
   note: "Your enquiry does not confirm a reservation.",
 };
 
+type Mail = { to: string[]; replyTo: string; subject: string; text: string; html: string };
+
 /**
- * Emails the enquiry to the villa's inbox through Resend, with the guest's
- * address as reply-to so the team can answer straight from their mail.
+ * Sends one email through Resend. Returns false when it is not configured
+ * or Resend did not accept it.
  *
  * Set on Vercel (Settings → Environment Variables):
  *   RESEND_API_KEY  the Resend key (sending access is enough)
- *   ENQUIRY_TO      the inbox, or several separated by commas
+ *   ENQUIRY_TO      the team inbox, or several separated by commas
  *   ENQUIRY_FROM    optional; defaults to "Villa Tama <enquiries@tamamykonos.com>"
  *                   (its domain must be verified in Resend)
- *
- * Returns false when it is not configured or the send failed.
  */
-async function sendEnquiry(enquiry: Enquiry): Promise<boolean> {
+async function send(mail: Mail, what: string): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
-  const to = process.env.ENQUIRY_TO?.split(",").map((s) => s.trim()).filter(Boolean);
-  if (!key || !to?.length) return false;
-
-  const { subject, text, html } = enquiryEmail(enquiry, SITE_URL);
+  if (!key || !mail.to.length) return false;
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.ENQUIRY_FROM || "Villa Tama <enquiries@tamamykonos.com>",
-        to,
-        reply_to: enquiry.email,
-        subject,
-        text,
-        html,
+        to: mail.to,
+        reply_to: mail.replyTo,
+        subject: mail.subject,
+        text: mail.text,
+        html: mail.html,
+        attachments: [{ filename: "tama.png", content: LOGO_PNG_BASE64, content_id: LOGO_CID }],
       }),
     });
-    if (!res.ok) console.error("[enquiry] Resend refused the email:", res.status, await res.text());
+    if (!res.ok) console.error(`[enquiry] Resend refused the ${what}:`, res.status, await res.text());
     return res.ok;
   } catch (err) {
-    console.error("[enquiry] could not reach Resend:", err);
+    console.error(`[enquiry] could not reach Resend for the ${what}:`, err);
     return false;
   }
 }
@@ -97,7 +96,14 @@ export async function submitInquiry(_prev: InquiryState, formData: FormData): Pr
     adults, children, message,
   };
 
-  if (await sendEnquiry(enquiry)) return THANKS;
+  const team = process.env.ENQUIRY_TO?.split(",").map((s) => s.trim()).filter(Boolean) ?? [];
+  if (await send({ to: team, replyTo: email, ...enquiryEmail(enquiry, SITE_URL) }, "team email")) {
+    // The enquiry has reached the team. The guest's copy is a courtesy:
+    // if it fails, the enquiry still stands, so the guest is not told off.
+    const { contact } = await getSiteSettings();
+    const copied = await send({ to: [email], replyTo: contact.email, ...guestEmail(enquiry, contact) }, "guest confirmation");
+    return copied ? { ...THANKS, note: `A confirmation has been sent to ${email}. ${THANKS.note}` } : THANKS;
+  }
 
   // Not configured, or the send failed: keep it in the server log so it is
   // not lost outright, and tell the guest how to reach the team instead.
