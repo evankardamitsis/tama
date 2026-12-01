@@ -159,7 +159,14 @@ const testimonial = (s: Store, ref: unknown): Testimonial => {
 
 const pressItem = (s: Store, ref: unknown): PressItem => {
   const e = s.entry(ref);
-  return { name: str(e, "name")!, logo: image(s, e.fields.logo), href: str(e, "href")! };
+  return {
+    name: str(e, "name")!,
+    logo: image(s, e.fields.logo),
+    href: str(e, "href")!,
+    title: str(e, "title"),
+    issue: str(e, "issue"),
+    cover: e.fields.cover ? image(s, e.fields.cover) : undefined,
+  };
 };
 
 /** eyebrow / heading / paragraphs, flattened onto the parent entry. */

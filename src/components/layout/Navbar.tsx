@@ -4,6 +4,7 @@ import Link from "next/link";
 import { NavLink } from "@/components/ui/NavLink";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
 import { MenuOverlay } from "./MenuOverlay";
 import { useHeroWordmark } from "./heroWordmark";
@@ -16,8 +17,13 @@ import type { SiteSettings } from "@/content/types";
  */
 const threshold = () => Math.max(420, window.innerHeight * 0.7);
 
+/** Pages that open on text, not a hero photo: the bar is beige from the start. */
+const NO_HERO = ["/press", "/privacy"];
+
 export function Navbar({ site }: { site: SiteSettings }) {
-  const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const scrolled = pastHero || NO_HERO.includes(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
   // Only the home hero carries the big TAMA / MYKONOS; there the small
   // wordmark waits for it to fade. Every other page shows it from the start.

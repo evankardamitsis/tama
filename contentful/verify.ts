@@ -173,7 +173,7 @@ const h = plan.entries.get("page-home")!;
 expect("home", {
   hero: hero(f(h, "hero")),
   description: { heading: f(h, "descriptionHeading"), facts: f(h, "descriptionFacts"), body: split(f(h, "descriptionBody")) },
-  press: { heading: f(h, "pressHeading"), items: list(f(h, "pressItems")).map((e) => ({ name: f(e, "name"), logo: image(f(e, "logo")), href: f(e, "href") })) },
+  press: { heading: f(h, "pressHeading"), items: list(f(h, "pressItems")).map((e) => ({ name: f(e, "name"), logo: image(f(e, "logo")), href: f(e, "href"), title: f(e, "title"), issue: f(e, "issue"), cover: f(e, "cover") && image(f(e, "cover")) })) },
   film: { ...textBlock(h, "film"), cta: f(h, "filmCta"), item: media(f(h, "filmItem")) },
   team: { ...textBlock(h, "team"), link: link(f(h, "teamLink")), image: image(f(h, "teamImage")) },
   property: { eyebrow: f(h, "propertyEyebrow"), heading: f(h, "propertyHeading"), items: (f(h, "propertyItems") as unknown[]).map(media), cta: link(f(h, "propertyCta")) },

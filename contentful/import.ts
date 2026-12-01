@@ -6,6 +6,18 @@
  *
  * Safe to run more than once: every id is derived from the content, so a
  * second run updates the same entries instead of duplicating them.
+ *
+ * Selective mode, for when editors have been working in Contentful and a
+ * full import would overwrite them:
+ *
+ *   npm run cf:import -- --apply --only=pressItem --patch=pageHome:pressHeading,pressItems
+ *
+ *   --only=<type>[,<type>]          replace every entry of these content types
+ *   --patch=<type>:<field>[,<field>]  on entries of that type, write only these
+ *                                    fields and keep every other field as it is
+ *
+ * Whatever those entries link to is created if it is missing and otherwise
+ * left untouched, so an editor's caption on a shared photo survives.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -16,6 +28,16 @@ import { environmentId, locale, managementToken, spaceId } from "./lib/env";
 
 const LOCALE = locale();
 const APPLY = process.argv.includes("--apply");
+const argList = (name: string) =>
+  process.argv.filter((a) => a.startsWith(`--${name}=`)).flatMap((a) => a.slice(name.length + 3).split(/[;]/));
+const ONLY = new Set(argList("only").flatMap((s) => s.split(",")).filter(Boolean));
+const PATCH = new Map(
+  argList("patch").map((s) => {
+    const [type, fields = ""] = s.split(":");
+    return [type, fields.split(",").filter(Boolean)] as const;
+  }),
+);
+const SELECTIVE = ONLY.size > 0 || PATCH.size > 0;
 
 /* ------------------------------ validation ------------------------------ */
 
@@ -143,9 +165,15 @@ async function upsertAsset(cf: PlainClientAPI, a: PlannedAsset) {
   return cf.asset.publish({ assetId: a.id }, processed);
 }
 
-async function upsertEntry(cf: PlainClientAPI, e: PlannedEntry) {
-  const fields = localised(e.fields) as Record<string, unknown>;
+async function upsertEntry(cf: PlainClientAPI, e: PlannedEntry, only?: string[]) {
+  let fields = localised(e.fields) as Record<string, unknown>;
   const existing = await cf.entry.get({ entryId: e.id }).catch(() => null);
+  if (only) {
+    if (!existing) throw new Error(`--patch: ${e.id} does not exist yet; run a full import first.`);
+    const picked = Object.fromEntries(only.map((k) => [k, fields[k]]).filter(([, v]) => v !== undefined));
+    fields = { ...existing.fields, ...picked };
+    for (const k of only) if (!(k in picked)) delete fields[k];
+  }
   // A film someone has swapped in Contentful is theirs; re-running the
   // import must not put ours back over the top of it.
   if (existing?.fields?.videoFile) fields.videoFile = existing.fields.videoFile;
@@ -153,6 +181,74 @@ async function upsertEntry(cf: PlainClientAPI, e: PlannedEntry) {
     ? await cf.entry.update({ entryId: e.id }, { ...existing, fields: fields as never })
     : await cf.entry.createWithId({ entryId: e.id, contentTypeId: e.contentType }, { fields: fields as never });
   return cf.entry.publish({ entryId: e.id }, saved);
+}
+
+/* ------------------------------- selective ------------------------------- */
+
+/** Ids of every entry and asset an entry links to, children first. */
+function descendants(
+  id: string,
+  entries: Map<string, PlannedEntry>,
+  seen: Set<string>,
+  out: { entries: string[]; assets: string[] },
+) {
+  const visit = (v: unknown): void => {
+    if (Array.isArray(v)) return v.forEach(visit);
+    if (v && typeof v === "object") {
+      if ("$asset" in v) {
+        const a = (v as { $asset: string }).$asset;
+        if (!seen.has(a)) {
+          seen.add(a);
+          out.assets.push(a);
+        }
+        return;
+      }
+      if ("$entry" in v) {
+        const c = (v as { $entry: string }).$entry;
+        if (seen.has(c)) return;
+        seen.add(c);
+        descendants(c, entries, seen, out);
+        out.entries.push(c);
+        return;
+      }
+    }
+  };
+  Object.values(entries.get(id)!.fields).forEach(visit);
+}
+
+async function selective(cf: PlainClientAPI, entries: Map<string, PlannedEntry>, assets: Map<string, PlannedAsset>) {
+  const targets = [...entries.values()].filter((e) => ONLY.has(e.contentType) || PATCH.has(e.contentType));
+  if (!targets.length) throw new Error("--only / --patch matched no entries.");
+  const seen = new Set(targets.map((e) => e.id));
+  const deps = { entries: [] as string[], assets: [] as string[] };
+  for (const e of targets) {
+    const fields = PATCH.get(e.contentType);
+    const scope = fields ? { ...e, fields: Object.fromEntries(fields.map((k) => [k, e.fields[k]])) } : e;
+    const m = new Map(entries).set(e.id, scope);
+    descendants(e.id, m, seen, deps);
+  }
+
+  const exists = async (kind: "entry" | "asset", id: string) =>
+    kind === "entry"
+      ? Boolean(await cf.entry.get({ entryId: id }).catch(() => null))
+      : Boolean(await cf.asset.get({ assetId: id }).catch(() => null));
+
+  for (const id of deps.assets) {
+    if (await exists("asset", id)) continue;
+    await upsertAsset(cf, assets.get(id)!);
+    console.log(`  asset  new   ${assets.get(id)!.file}`);
+  }
+  for (const id of deps.entries) {
+    if (await exists("entry", id)) continue;
+    await upsertEntry(cf, entries.get(id)!);
+    console.log(`  entry  new   ${entries.get(id)!.contentType}  ${id}`);
+  }
+  for (const e of targets) {
+    const fields = PATCH.get(e.contentType);
+    await upsertEntry(cf, e, ONLY.has(e.contentType) ? undefined : fields);
+    console.log(`  entry  ${fields && !ONLY.has(e.contentType) ? `patch ${fields.join(",")}` : "write"}  ${e.contentType}  ${e.id}`);
+  }
+  console.log("\n  Done (selective).\n");
 }
 
 /* --------------------------------- main --------------------------------- */
@@ -209,6 +305,8 @@ async function main() {
         `Set CONTENTFUL_LOCALE=${fallback} in .env.local, or add the locale in Contentful.`,
     );
   }
+
+  if (SELECTIVE) return selective(cf, plan.entries, plan.assets);
 
   let n = 0;
   for (const a of plan.assets.values()) {

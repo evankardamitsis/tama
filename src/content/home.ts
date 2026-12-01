@@ -28,17 +28,67 @@ export const home: HomePage = {
   },
 
   /* Black logos on transparent PNG, trimmed to the mark. Articles hosted on
-     the publisher's site are linked there; the rest are PDFs in /public/press. */
+     the publisher's site are linked there; the rest are PDFs in /public/press.
+     Newest first. The homepage shows the logos; /press shows the cards. */
   press: {
     heading: "As Seen In",
     items: [
-      { name: "Arquitectura y Diseño", logo: { src: "/images/press/press-arquitectura-diseno.png", alt: "Arquitectura y Diseño", width: 814, height: 240 }, href: "/press/arquitectura-y-diseno-2022.pdf" },
-      { name: "Forbes", logo: { src: "/images/press/press-forbes.png", alt: "Forbes", width: 959, height: 240 }, href: "https://www.forbes.com/sites/pauljebara/2023/04/28/step-inside-villa-tama-the-most-lavish-cycladic-style-estate-on-mykonos/" },
-      { name: "Residence", logo: { src: "/images/press/press-residence.png", alt: "Residence", width: 1154, height: 240 }, href: "/press/residence-traveller-2023.pdf" },
-      { name: "The Greek Foundation", logo: { src: "/images/press/press-the-greek-foundation.png", alt: "The Greek Foundation", width: 145, height: 240 }, href: "https://www.thegreekfoundation.com/architecture/interiors/tama-beachfront-villa-in-mykonos-designed-by-quentin-moyse-orizon-contract" },
-      { name: "Elle Decoration", logo: { src: "/images/press/press-elle-decoration.png", alt: "Elle Decoration", width: 537, height: 240 }, href: "/press/elle-decoration.pdf" },
-      { name: "Vogue", logo: { src: "/images/press/press-vogue.png", alt: "Vogue", width: 938, height: 240 }, href: "https://vogue.com.tr/travel/ilk-defa-gidenler-ya-da-ilk-defaymis-gibi-gormek-isteyenler-icin-mikonosta-24-saat" },
-      { name: "Curator", logo: { src: "/images/press/press-curator.png", alt: "Curator", width: 941, height: 240 }, href: "/press/curator.pdf" },
+      {
+        name: "Forbes",
+        title: "Step Inside Villa Tama, the Most Lavish Cycladic-Style Estate on Mykonos",
+        issue: "April 2023",
+        logo: { src: "/images/press/press-forbes.png", alt: "Forbes", width: 959, height: 240 },
+        cover: { src: "/images/villa-tama-2.jpg", alt: "The living and dining room with woven pendants and doors open to the garden", width: 2560, height: 3840 },
+        href: "https://www.forbes.com/sites/pauljebara/2023/04/28/step-inside-villa-tama-the-most-lavish-cycladic-style-estate-on-mykonos/",
+      },
+      {
+        name: "Curator",
+        title: "The Best Villa for a Crew",
+        issue: "Travel Issue 06",
+        logo: { src: "/images/press/press-curator.png", alt: "Curator", width: 941, height: 240 },
+        cover: { src: "/images/press/cover-curator.jpg", alt: "Curator: the article on Villa Tama", width: 1200, height: 1600 },
+        href: "/press/curator.pdf",
+      },
+      {
+        name: "Residence",
+        title: "A Dream House on Mykonos",
+        issue: "Residence Traveller Nr 2 · June 2023",
+        logo: { src: "/images/press/press-residence.png", alt: "Residence", width: 1154, height: 240 },
+        cover: { src: "/images/press/cover-residence.jpg", alt: "Residence Traveller: the article on Villa Tama", width: 1200, height: 1600 },
+        href: "/press/residence-traveller-2023.pdf",
+      },
+      {
+        name: "Elle Decoration",
+        title: "Villa Tama, New Jewel of the Cyclades",
+        issue: "Hotels & Co Guide 2023",
+        logo: { src: "/images/press/press-elle-decoration.png", alt: "Elle Decoration", width: 537, height: 240 },
+        cover: { src: "/images/press/cover-elle-decoration.jpg", alt: "Elle Decoration: the article on Villa Tama", width: 1200, height: 1600 },
+        href: "/press/elle-decoration.pdf",
+      },
+      {
+        name: "Arquitectura y Diseño",
+        title: "Paraíso helénico",
+        issue: "July/August 2022 · Cover story",
+        logo: { src: "/images/press/press-arquitectura-diseno.png", alt: "Arquitectura y Diseño", width: 814, height: 240 },
+        cover: { src: "/images/press/cover-arquitectura-diseno.jpg", alt: "Arquitectura y Diseño: the article on Villa Tama", width: 1200, height: 1600 },
+        href: "/press/arquitectura-y-diseno-2022.pdf",
+      },
+      {
+        name: "The Greek Foundation",
+        title: "Tama Beachfront Villa in Mykonos, by Quentin Moyse & Orizon Contract",
+        issue: "June 2022",
+        logo: { src: "/images/press/press-the-greek-foundation.png", alt: "The Greek Foundation", width: 145, height: 240 },
+        cover: { src: "/images/001-drone-2.jpg", alt: "The villa and its grounds from the air, the bay opening to the west", width: 1821, height: 1365, position: "45% 30%" },
+        href: "https://www.thegreekfoundation.com/architecture/interiors/tama-beachfront-villa-in-mykonos-designed-by-quentin-moyse-orizon-contract",
+      },
+      {
+        name: "Vogue",
+        title: "24 Hours in Mykonos",
+        issue: "Vogue Türkiye · August 2022",
+        logo: { src: "/images/press/press-vogue.png", alt: "Vogue", width: 938, height: 240 },
+        cover: { src: "/images/004-drone.jpg", alt: "The property stepping down towards the shoreline, seen from above", width: 1821, height: 1365, position: "30% 50%" },
+        href: "https://vogue.com.tr/travel/ilk-defa-gidenler-ya-da-ilk-defaymis-gibi-gormek-isteyenler-icin-mikonosta-24-saat",
+      },
     ],
   },
 

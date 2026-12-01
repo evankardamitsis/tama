@@ -127,6 +127,12 @@ export type PressItem = {
   name: string;
   logo: ImageAsset;
   href: string;
+  /** Headline, shown on the Press page. */
+  title?: string;
+  /** Issue and date, e.g. "Nr 2 · June 2023". */
+  issue?: string;
+  /** Picture on the Press page card: a page of the article, or a photo. */
+  cover?: ImageAsset;
 };
 
 /* ----------------------------- Guest notes ------------------------------ */

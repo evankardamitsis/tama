@@ -230,7 +230,14 @@ export class Plan {
     return this.add({
       id: id("press", p.name),
       contentType: "pressItem",
-      fields: { name: p.name, logo: this.image(p.logo), href: p.href },
+      fields: {
+        name: p.name,
+        logo: this.image(p.logo),
+        href: p.href,
+        title: p.title,
+        issue: p.issue,
+        cover: p.cover && this.image(p.cover),
+      },
     });
   }
 

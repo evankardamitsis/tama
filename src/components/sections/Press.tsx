@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
+import { Button } from "@/components/ui/Button";
 import type { PressItem } from "@/content/types";
 
 /**
@@ -7,7 +8,7 @@ import type { PressItem } from "@/content/types";
  * a stacked or square mark taller, so each covers about the same area.
  * In units of the slot height; a 4:1 wordmark is 1.
  */
-const weight = (w: number, h: number) => Math.min(1.9, Math.max(0.8, Math.sqrt(4 / (w / h))));
+export const weight = (w: number, h: number) => Math.min(1.9, Math.max(0.8, Math.sqrt(4 / (w / h))));
 
 /**
  * "As Seen In" — one balanced row of logos on desktop, a neat grid on
@@ -44,6 +45,11 @@ export function Press({ heading, items, className = "" }: { heading: string; ite
             </li>
           ))}
         </ul>
+      </Reveal>
+      <Reveal className="mt-[34px] flex justify-center lg:mt-[48px]">
+        <Button href="/press" variant="outline">
+          Read the Articles
+        </Button>
       </Reveal>
     </section>
   );

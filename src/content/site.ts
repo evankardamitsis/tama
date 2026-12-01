@@ -53,7 +53,7 @@ export const site: SiteSettings = {
     // on each of those pages. Still listed in the footer.
     { label: "GALLERY", href: "/gallery" },
     { label: "ABOUT TAMA", href: "/about" },
-    { label: "PRESS", href: "/#press" },
+    { label: "PRESS", href: "/press" },
     { label: "LOCATION", href: "/#location" },
     { label: "ENQUIRE", href: "/#enquiries" },
   ],
@@ -76,7 +76,7 @@ export const site: SiteSettings = {
       { label: "DAYS AT TAMA", href: "/days-at-tama/pool-beach" },
       { label: "GALLERY", href: "/gallery" },
       { label: "ABOUT TAMA", href: "/about" },
-      { label: "PRESS", href: "/#press" },
+      { label: "PRESS", href: "/press" },
     ],
     followHeading: "FOLLOW US",
     socialLinks: [

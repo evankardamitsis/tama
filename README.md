@@ -27,8 +27,8 @@ npm run build      # production build (all routes are static)
 | `/gallery` | Gallery — Property / Sense of Place |
 | `/privacy` | Privacy Notice (placeholder — final text pending) |
 
-`PRESS`, `LOCATION` and `ENQUIRE` in the menu point at anchors on the home page
-(`#press`, `#location`, `#enquiries`). `DAYS AT TAMA` is deliberately absent from
+`PRESS` in the menu opens `/press`, the article cards; `LOCATION` and `ENQUIRE`
+point at anchors on the home page (`#location`, `#enquiries`). `DAYS AT TAMA` is deliberately absent from
 the burger menu (Chris: "No need I guess to have this in the burger menu") — the
 three pages are reached from the homepage cards, the strip on each of those
 pages, and the footer. The old `/facilities/*` URLs 301-redirect
@@ -86,7 +86,7 @@ dropping the final asset in is a one-line content change:
 | Dining film (Michalis) | `/days-at-tama/dining` | `reel-10-dinner.mp4` |
 | Wellness film (Michalis) | `/days-at-tama/wellness` | `reel-1-gym.mp4` |
 | Aerial location film (Michalis) | home `#location` | `reel-13-single-drone-1.mp4` |
-| Press logos in black + article PDFs | home `#press` | section hides itself while empty |
+| Press | home `#press` (logos) and `/press` (article cards) | done |
 | Chris's portrait | `/about#team`, `/the-villa/services` | `about-people-1.jpg` |
 | Privacy Notice final text (Evangelos) | `/privacy` | placeholder wording |
 
