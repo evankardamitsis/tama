@@ -1,3 +1,4 @@
+import { ExploreCards } from "@/components/sections/ExploreCards";
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { Carousel } from "@/components/sections/Carousel";
@@ -80,7 +81,7 @@ export default async function ServicesPage() {
       <Rule className="mt-[34px] lg:mt-[68px]" />
 
       {/* PEOPLE */}
-      <section className="page-container mt-[28px] lg:mt-[55px] pb-[30px] lg:pb-[60px]">
+      <section className="page-container mt-[28px] lg:mt-[55px]">
         <Reveal className="flex w-full flex-col gap-[13px] lg:w-[49.2%]">
           <p className="t-eyebrow">{page.people.eyebrow}</p>
           <h2 className="t-h2">{page.people.heading}</h2>
@@ -108,6 +109,15 @@ export default async function ServicesPage() {
           </ButtonRow>
         </Reveal>
       </section>
+
+      {/* The other villa pages, last thing before the footer. */}
+      <Rule className="mt-[30px] lg:mt-[60px]" />
+      <ExploreCards
+        heading={site.sectionLabel}
+        cards={site.exploreCards}
+        current="services"
+        className="mt-[24px] pb-[30px] lg:mt-[43px] lg:pb-[60px]"
+      />
     </main>
   );
 }

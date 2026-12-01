@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "motion/react";
 import { useEffect } from "react";
 import { DUR, EASE } from "@/components/motion/easing";
 import { Icon } from "@/components/ui/Icon";
 import type { Link as LinkT } from "@/content/types";
+import { NavLink } from "@/components/ui/NavLink";
 
 type Props = { open: boolean; onClose: () => void; links: LinkT[]; brand: string };
 
@@ -54,9 +54,9 @@ export function MenuOverlay({ open, onClose, links, brand }: Props) {
               animate={open ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
               transition={{ duration: DUR.fast, ease: EASE, delay: open ? 0.12 + i * 0.05 : 0 }}
             >
-              <Link href={l.href} onClick={onClose} className="t-h2 link-line text-bark">
+              <NavLink href={l.href} onClick={onClose} className="t-h2 link-line text-bark">
                 {l.label}
-              </Link>
+              </NavLink>
             </motion.li>
           ))}
         </ul>

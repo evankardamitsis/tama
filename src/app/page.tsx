@@ -116,14 +116,12 @@ export default async function HomePage() {
         </Reveal>
         <Reveal {...PHOTO} className="w-full lg:relative lg:ml-[4.9%] lg:flex lg:w-[45.4%]">
           {location.video ? (
-            /* Takes the film's own shape. From lg its height runs from just
-               below the eyebrow to the bottom of the text column, so the two
-               sides finish on the same line; the width follows. */
-            <div
-              className="mx-auto w-full max-w-[400px] lg:absolute lg:top-[24px] lg:bottom-0 lg:right-0 lg:mx-0 lg:w-auto lg:max-w-full"
-              style={{ aspectRatio: `${location.video.video.poster.width} / ${location.video.video.poster.height}` }}
-            >
-              <HoverVideo item={location.video} autoPlay sizes="(min-width: 1024px) 400px, 100vw" />
+            /* The vertical film is 9:16 on phones and 4:5 beside the text,
+               so it sits larger. From lg its height runs from just below the
+               eyebrow to the bottom of the text column, so the two sides
+               finish on the same line; the width follows. */
+            <div className="mx-auto aspect-[9/16] w-full max-w-[400px] lg:absolute lg:top-[24px] lg:bottom-0 lg:right-0 lg:mx-0 lg:aspect-[4/5] lg:w-auto lg:max-w-full">
+              <HoverVideo item={location.video} autoPlay sizes="(min-width: 1024px) 560px, 100vw" />
             </div>
           ) : (
             location.map && <Picture image={location.map} className="aspect-[581/462] w-full" sizes="(min-width: 1024px) 581px, 100vw" />

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NavLink } from "@/components/ui/NavLink";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
@@ -52,9 +53,9 @@ export function Navbar({ site }: { site: SiteSettings }) {
               <Icon src="/icons/star-white.svg" width="100%" height="100%" />
             </button>
             {site.nav.left.map((l) => (
-              <Link key={l.label} href={l.href} className="t-nav link-line hidden whitespace-nowrap lg:inline-block">
+              <NavLink key={l.label} href={l.href} className="t-nav link-line hidden whitespace-nowrap lg:inline-block">
                 {l.label}
-              </Link>
+              </NavLink>
             ))}
           </div>
 
@@ -76,9 +77,9 @@ export function Navbar({ site }: { site: SiteSettings }) {
           {/* Right: contact + icons (Figma: x 1269, y 18) */}
           <div className="absolute right-[20px] top-[18px] flex h-[20px] items-center justify-end gap-[14px] lg:right-[56px] lg:gap-[11px]">
             {site.nav.right.map((l) => (
-              <Link key={l.label} href={l.href} className="t-nav link-line hidden whitespace-nowrap lg:inline-block">
+              <NavLink key={l.label} href={l.href} className="t-nav link-line hidden whitespace-nowrap lg:inline-block">
                 {l.label}
-              </Link>
+              </NavLink>
             ))}
             <a href={site.contact.whatsapp} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp" className="flex transition-opacity duration-300 hover:opacity-60">
               <Icon src="/icons/whatsapp.svg" width={15} height={15} />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavLink } from "@/components/ui/NavLink";
 import { Icon } from "@/components/ui/Icon";
 import type { SiteSettings } from "@/content/types";
 
@@ -39,7 +40,7 @@ export function Footer({ site }: { site: SiteSettings }) {
             <ul className="mt-[11px] flex flex-col gap-[11px] font-angie text-[16px] leading-normal">
               {f.menuLinks.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="link-line whitespace-nowrap">{l.label}</Link>
+                  <NavLink href={l.href} className="link-line whitespace-nowrap">{l.label}</NavLink>
                 </li>
               ))}
             </ul>
@@ -93,7 +94,7 @@ export function Footer({ site }: { site: SiteSettings }) {
             <p className="font-angie text-[16px] font-bold">{f.menuHeading}</p>
             <ul className="mt-3 flex flex-col gap-[11px] font-angie text-[16px]">
               {f.menuLinks.map((l) => (
-                <li key={l.label}><Link href={l.href} className="link-line whitespace-nowrap">{l.label}</Link></li>
+                <li key={l.label}><NavLink href={l.href} className="link-line whitespace-nowrap">{l.label}</NavLink></li>
               ))}
             </ul>
           </div>

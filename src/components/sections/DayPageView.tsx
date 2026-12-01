@@ -25,7 +25,7 @@ function Visuals({ items }: { items: GalleryItem[] }) {
   const item = items[0];
   if (item.type === "video") {
     return (
-      <MatchText shape="9/16">
+      <MatchText shape="9/16" lgShape="4/5">
         <HoverVideo item={item} sizes={SIZES} />
       </MatchText>
     );

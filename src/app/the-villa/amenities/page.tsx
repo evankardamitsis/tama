@@ -1,3 +1,5 @@
+import { ExploreCards } from "@/components/sections/ExploreCards";
+import { Rule } from "@/components/ui/Rule";
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { Carousel } from "@/components/sections/Carousel";
@@ -59,7 +61,7 @@ export default async function AmenitiesPage() {
         ) : (
           /* One vertical film, as tall as the bullets beside it */
           <Reveal delay={0.1} className="w-full lg:relative lg:ml-auto lg:w-[45%]">
-            <MatchText shape={left.type === "video" ? "9/16" : undefined}>
+            <MatchText shape={left.type === "video" ? "9/16" : undefined} lgShape={left.type === "video" ? "4/5" : undefined}>
               <Box item={left} sizes="(min-width: 1024px) 576px, 100vw" />
             </MatchText>
           </Reveal>
@@ -72,7 +74,7 @@ export default async function AmenitiesPage() {
         </Reveal>
       </section>
 
-      <section className="page-container mt-[30px] lg:mt-[60px] pb-[30px] lg:pb-[60px]">
+      <section className="page-container mt-[30px] lg:mt-[60px]">
         <Reveal>
           <ButtonRow back={site.backCta}>
             <Button href={page.cta.href} variant="outline">
@@ -81,6 +83,15 @@ export default async function AmenitiesPage() {
           </ButtonRow>
         </Reveal>
       </section>
+
+      {/* The other villa pages, last thing before the footer. */}
+      <Rule className="mt-[30px] lg:mt-[60px]" />
+      <ExploreCards
+        heading={site.sectionLabel}
+        cards={site.exploreCards}
+        current="amenities"
+        className="mt-[24px] pb-[30px] lg:mt-[43px] lg:pb-[60px]"
+      />
     </main>
   );
 }

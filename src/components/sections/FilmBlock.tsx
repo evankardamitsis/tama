@@ -19,7 +19,7 @@ export function FilmBlock({ film, className = "" }: { film: HomePage["film"]; cl
   return (
     <section id="film" className={`page-container scroll-mt-[54px] ${className}`}>
       <div className="flex flex-col gap-8 lg:flex-row lg:gap-0">
-        <Reveal className="flex w-full flex-col gap-[13px] lg:w-[49.1%]">
+        <Reveal className="flex w-full flex-col gap-[13px] lg:w-[44.2%]">
           <p className="t-eyebrow">{film.eyebrow}</p>
           <h2 className="t-h2">{film.heading}</h2>
           <Paragraphs items={film.paragraphs ?? []} />
@@ -37,7 +37,7 @@ export function FilmBlock({ film, className = "" }: { film: HomePage["film"]; cl
           </button>
         </Reveal>
 
-        <Reveal {...PHOTO} className="w-full lg:w-[50.8%]">
+        <Reveal {...PHOTO} className="w-full lg:ml-auto lg:w-[50.8%]">
           <button
             type="button"
             onClick={() => setOpen(true)}

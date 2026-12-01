@@ -1,3 +1,5 @@
+import { ExploreCards } from "@/components/sections/ExploreCards";
+import { Rule } from "@/components/ui/Rule";
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { Carousel } from "@/components/sections/Carousel";
@@ -49,7 +51,7 @@ export default async function AtAGlancePage() {
         </section>
       )}
 
-      <section className="page-container mt-[30px] lg:mt-[60px] pb-[30px] lg:pb-[60px]">
+      <section className="page-container mt-[30px] lg:mt-[60px]">
         <Reveal>
           <ButtonRow back={site.backCta}>
             <Button href={page.cta.href} variant="outline">
@@ -58,6 +60,15 @@ export default async function AtAGlancePage() {
           </ButtonRow>
         </Reveal>
       </section>
+
+      {/* The other villa pages, last thing before the footer. */}
+      <Rule className="mt-[30px] lg:mt-[60px]" />
+      <ExploreCards
+        heading={site.sectionLabel}
+        cards={site.exploreCards}
+        current="at-a-glance"
+        className="mt-[24px] pb-[30px] lg:mt-[43px] lg:pb-[60px]"
+      />
     </main>
   );
 }

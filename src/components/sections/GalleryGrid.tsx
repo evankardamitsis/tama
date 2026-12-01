@@ -14,6 +14,21 @@ function ratio(item: GalleryItem) {
   return a.width / a.height;
 }
 
+/**
+ * Masonry that reads left to right, row by row, in the same order as the
+ * lightbox. Each item goes into the column that is currently shortest
+ * (CSS columns would fill the first column top to bottom instead).
+ */
+function masonry(items: GalleryItem[], count: number) {
+  const cols = Array.from({ length: count }, () => ({ h: 0, items: [] as number[] }));
+  items.forEach((it, i) => {
+    const col = cols.reduce((min, c) => (c.h < min.h - 0.01 ? c : min), cols[0]);
+    col.items.push(i);
+    col.h += 1 / ratio(it);
+  });
+  return cols.map((c) => c.items);
+}
+
 /* ------------------------------ Image tile ------------------------------ */
 
 function ImageTile({ item, onOpen }: { item: Extract<GalleryItem, { type: "image" }>; onOpen: () => void }) {
@@ -32,7 +47,7 @@ function ImageTile({ item, onOpen }: { item: Extract<GalleryItem, { type: "image
 
 /* -------------------------------- Grid ---------------------------------- */
 
-/** Masonry-style columns; images zoom on hover, videos autoplay on hover. */
+/** Masonry columns in lightbox order; images zoom on hover, videos autoplay on hover. */
 export function GalleryGrid({ items, featured }: { items: GalleryItem[]; featured?: GalleryItem }) {
   const all = featured ? [featured, ...items] : items;
   const offset = featured ? 1 : 0;
@@ -54,19 +69,30 @@ export function GalleryGrid({ items, featured }: { items: GalleryItem[]; feature
           )}
         </Reveal>
       )}
-      <div className="columns-2 gap-[12px] sm:gap-[20px] lg:columns-3">
-        {items.map((item, i) => (
-          // Tiles settle in just before they scroll into view, quickly, so a
-          // fast scroll through the grid never shows empty space.
-          <Reveal key={i} {...PHOTO} className="mb-[12px] break-inside-avoid sm:mb-[20px]">
-            {item.type === "image" ? (
-              <ImageTile item={item} onOpen={() => setOpen(i + offset)} />
-            ) : (
-              <VideoTile item={item} onOpen={() => setOpen(i + offset)} />
-            )}
-          </Reveal>
-        ))}
-      </div>
+      {/* Two columns below lg, three from lg. Only one layout is displayed;
+          the hidden one's images are lazy, so they never load. */}
+      {([2, 3] as const).map((count) => (
+        <div key={count} className={`gap-[12px] sm:gap-[20px] ${count === 2 ? "flex lg:hidden" : "hidden lg:flex"}`}>
+          {masonry(items, count).map((col, c) => (
+            <div key={c} className="flex min-w-0 flex-1 flex-col gap-[12px] sm:gap-[20px]">
+              {col.map((i) => {
+                const item = items[i];
+                return (
+                  // Tiles settle in just before they scroll into view, quickly,
+                  // so a fast scroll through the grid never shows empty space.
+                  <Reveal key={i} {...PHOTO}>
+                    {item.type === "image" ? (
+                      <ImageTile item={item} onOpen={() => setOpen(i + offset)} />
+                    ) : (
+                      <VideoTile item={item} onOpen={() => setOpen(i + offset)} />
+                    )}
+                  </Reveal>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      ))}
       <Lightbox items={all} index={open} onClose={close} onStep={step} />
     </>
   );

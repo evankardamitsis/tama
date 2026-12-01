@@ -50,6 +50,7 @@ npm run cf:migrate -- 04-simplify-photos.cjs   # photo = image, description, cap
 npm run cf:migrate -- 05-editor-tabs.cjs       # tabs: stored, but hidden on the Free plan
 npm run cf:migrate -- 06-free-plan-layout.cjs  # removes 05's tabs; locks developer fields
 npm run cf:migrate -- 07-correction-three.cjs  # Go back button; one-film Amenities
+npm run cf:migrate -- 08-film-thumbnails.cjs   # names a film's thumbnail field
 ```
 
 07 adds a field, so follow it with `cf:import -- --apply` to fill it.
