@@ -75,6 +75,22 @@ Do it on `staging`, check it, then alias `master` to that environment. The
 import is safe to re-run: every id is derived from the content, so a second
 pass updates the same entries rather than creating a second copy.
 
+## When the team has been editing in Contentful
+
+The import writes `src/content` over what is in Contentful. Before any
+import, run `npx tsx contentful/verify-live.ts`: anything beyond the known
+pixel-size differences is an editor's change. Copy it into `src/content`
+first (captions go in `src/content/captions.ts`, one per file), or import
+only what you changed:
+
+```bash
+npm run cf:import -- --apply --only=pressItem --patch=pageHome:pressItems
+```
+
+`--only` rewrites whole entries of those types; `--patch` writes just the
+named fields. Anything they link to is created if missing and otherwise
+left alone.
+
 ## Decisions baked into the model
 
 **Films are referenced by URL, not uploaded.** Every film now fits the 50 MB

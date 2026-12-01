@@ -1,3 +1,4 @@
+import { captioned } from "./captions";
 import type { DayCard, SiteSettings } from "./types";
 
 const img = (src: string, alt: string, width: number, height: number) => ({ src: `/images/${src}.jpg`, alt, width, height });
@@ -37,7 +38,7 @@ const dayCards: DayCard[] = [
     },
   ];
 
-export const site: SiteSettings = {
+export const site: SiteSettings = captioned({
   brand: "TAMA",
   nav: {
     left: [
@@ -144,4 +145,4 @@ export const site: SiteSettings = {
       },
     },
   ],
-};
+});

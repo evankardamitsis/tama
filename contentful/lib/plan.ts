@@ -124,8 +124,10 @@ export class Plan {
   image(img: ImageAsset, caption?: string): Ref {
     const slug = img.src.replace(/^\/images\//, "").replace(/\.[^.]+$/, "");
     // Framing belongs to the placement, not the file: the same photograph
-    // cropped two ways is two media items pointing at one asset.
-    const framing = [img.fit, img.position, img.crop && JSON.stringify(img.crop), caption]
+    // cropped two ways is two media items pointing at one asset. The caption
+    // is not part of it (one per file, see src/content/captions.ts), so a
+    // caption edited in Contentful stays on the same entry.
+    const framing = [img.fit, img.position, img.crop && JSON.stringify(img.crop)]
       .filter(Boolean)
       .join("|");
     return this.add({

@@ -1,6 +1,7 @@
+import { captioned } from "./captions";
 import type { AtAGlancePage } from "./types";
 
-export const atAGlance: AtAGlancePage = {
+export const atAGlance: AtAGlancePage = captioned({
   hero: {
     // Framed low and to the right so the pool and the pergola both show.
     image: {
@@ -54,7 +55,7 @@ export const atAGlance: AtAGlancePage = {
     { type: "image", image: { src: "/images/009-dsc-0425-pool-view.jpg", alt: "The pool and pool house above the turquoise bay", width: 2048, height: 1366 } },
     { type: "image", image: { src: "/images/026-masterbedroom-upperlevel.jpg", alt: "The master bedroom on the upper level, glazed doors open onto its terrace", width: 2048, height: 1365 } },
     { type: "image", image: { src: "/images/081-swimmingpool.jpg", alt: "The heated 7 × 15 m pool with sunbeds lining the stone terrace", width: 2048, height: 1365 } },
-    { type: "image", image: { src: "/images/083-swimmingpool.jpg", alt: "Lounge seating beside the pool, shaded by the pergola", width: 2048, height: 1365 } },
+    { type: "image", image: { src: "/images/083-swimmingpool.jpg", alt: "The swimming pool area with the sunset in the backdrop ", width: 2048, height: 1365 } },
     { type: "image", image: { src: "/images/097-terrace-swimmingpool.jpg", alt: "The pergola dining area on the pool terrace, set for sixteen guests", width: 2048, height: 1365 } },
     { type: "image", image: { src: "/images/106-terrace-privatebeachlevel.jpg", alt: "Shaded seating on the beach-level terrace looking towards Delos and Rhenia", width: 2048, height: 1365 } },
     { type: "image", image: { src: "/images/110-privatebeach.jpg", alt: "The sandy beach below the garden, with sunbeds set out at the water's edge", width: 2048, height: 1365 } },
@@ -70,4 +71,4 @@ export const atAGlance: AtAGlancePage = {
     caption: "Tama at a glance",
   },
   cta: { label: "View the Full Gallery", href: "/gallery" },
-};
+});

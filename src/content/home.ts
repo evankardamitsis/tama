@@ -1,10 +1,11 @@
+import { captioned } from "./captions";
 import type { HomePage } from "./types";
 
 const img = (src: string, alt: string, width: number, height: number) => ({ src: `/images/${src}.jpg`, alt, width, height });
 const photo = (src: string, alt: string, width: number, height: number) =>
   ({ type: "image" as const, image: img(src, alt, width, height) });
 
-export const home: HomePage = {
+export const home: HomePage = captioned({
   hero: {
     image: { src: "/images/home-hero.jpg", alt: "Guests at the edge of the heated pool overlooking the Aegean", width: 2400, height: 1600, position: "27% 76%" },
     mobileImage: { src: "/images/card-pool.jpg", alt: "Guests by the heated pool at sunset", width: 1600, height: 2400, position: "50% 40%" },
@@ -96,7 +97,7 @@ export const home: HomePage = {
     eyebrow: "LIFE AT TAMA",
     heading: "A Rhythm of Its Own",
     paragraphs: [
-      "Life at Tama follows the rhythm of the sea. Mornings begin slowly, days move between the pool, shaded terraces and the beach below, while evenings unfold against the sunset over Delos and Rhenia.",
+      "Life at Tama follows the rhythm of the sea. \nMornings begin slowly, days move between the pool, shaded terraces and the beach below, while \nevenings unfold against the sunset over Delos and Rhenia.",
       "This short film offers a glimpse of the house as it is meant to be lived.",
     ],
     cta: "Watch the film",
@@ -159,7 +160,7 @@ export const home: HomePage = {
       photo("glimpse-33", "The pool in front of the pergola and outdoor kitchen", 2048, 1365),
       photo("glimpse-34", "Sunbeds and thatched parasols on the beach terrace above the bay", 2048, 1365),
       photo("glimpse-35", "The outdoor kitchen's bar and stools, a tree growing through the floor", 2047, 1365),
-      photo("glimpse-36", "The lower lounge, with built-in sofas against a stone wall", 2047, 1365),
+      photo("glimpse-36", "The upper lounge, with built-in sofas against a stone wall", 2047, 1365),
       photo("glimpse-37", "The fitness room with its Technogym equipment", 2048, 1536),
       photo("glimpse-38", "The private cinema with its screen and lounge seating", 2048, 1536),
       photo("glimpse-39", "The softly lit hammam", 2047, 1365),
@@ -268,4 +269,4 @@ export const home: HomePage = {
     ],
     cta: { label: "View the Full Gallery", href: "/gallery#sense-of-place" },
   },
-};
+});

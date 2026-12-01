@@ -1,6 +1,7 @@
+import { captioned } from "./captions";
 import type { AmenitiesPage } from "./types";
 
-export const amenities: AmenitiesPage = {
+export const amenities: AmenitiesPage = captioned({
   hero: {
     image: {
       src: "/images/123-terrace-groundlevel.jpg",
@@ -82,4 +83,4 @@ export const amenities: AmenitiesPage = {
     { type: "image", image: { src: "/images/amenities-minibar.jpg", alt: "The minibar shelves with coffee machine, books and ceramics", width: 1364, height: 2048 } },
   ],
   cta: { label: "View the Full Gallery", href: "/gallery" },
-};
+});

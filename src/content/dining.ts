@@ -1,6 +1,7 @@
+import { captioned } from "./captions";
 import type { DayPage } from "./types";
 
-export const dining: DayPage = {
+export const dining: DayPage = captioned({
   key: "dining",
   hero: {
     image: {
@@ -60,4 +61,4 @@ export const dining: DayPage = {
     },
   ],
   cta: { label: "Enquire", href: "/#enquiries" },
-};
+});

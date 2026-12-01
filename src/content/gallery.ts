@@ -1,3 +1,4 @@
+import { captioned } from "./captions";
 import type { GalleryItem, GalleryPage } from "./types";
 import { home } from "./home";
 
@@ -65,7 +66,7 @@ function interleave(photos: GalleryItem[], films: GalleryItem[]): GalleryItem[] 
   return out.concat(films.slice(f));
 }
 
-export const gallery: GalleryPage = {
+export const gallery: GalleryPage = captioned({
   hero: {
     image: { src: "/images/gallery-pool-sea.jpg", alt: "Pool and the Aegean at dusk", width: 2400, height: 1600, position: "50% 60%" },
     mobileImage: { src: "/images/gallery-sunbeds.jpg", alt: "Deck chairs above the sea", width: 1600, height: 2400, position: "50% 50%" },
@@ -81,6 +82,13 @@ export const gallery: GalleryPage = {
   },
   sections: [
     { id: "property", title: "The Property", items: interleave(home.property.items, PROPERTY_FILMS) },
-    { id: "sense-of-place", title: "Sense of Place", items: interleave(home.senseOfPlace.items, PLACE_FILMS) },
+    {
+      id: "sense-of-place",
+      title: "Sense of Place",
+      // A photograph already shown under The Property isn't repeated here.
+      items: interleave(home.senseOfPlace.items, PLACE_FILMS).filter(
+        (it) => it.type === "video" || !home.property.items.some((p) => p.type === "image" && p.image.src === it.image.src),
+      ),
+    },
   ],
-};
+});

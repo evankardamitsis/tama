@@ -1,6 +1,7 @@
+import { captioned } from "./captions";
 import type { DayPage } from "./types";
 
-export const wellness: DayPage = {
+export const wellness: DayPage = captioned({
   key: "wellness",
   hero: {
     image: {
@@ -40,4 +41,4 @@ export const wellness: DayPage = {
     { type: "image", image: { src: "/images/amenities-gym.jpg", alt: "Technogym equipment in the fitness room, daylight from the terrace", width: 3840, height: 2880 } },
   ],
   cta: { label: "Enquire", href: "/#enquiries" },
-};
+});

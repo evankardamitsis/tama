@@ -1,6 +1,7 @@
+import { captioned } from "./captions";
 import type { LayoutPage } from "./types";
 
-export const layout: LayoutPage = {
+export const layout: LayoutPage = captioned({
   hero: {
     // The client asked specifically for this photograph as the header.
     image: {
@@ -181,4 +182,4 @@ export const layout: LayoutPage = {
   ],
   cta: { label: "View the Full Gallery", href: "/gallery" },
   planCta: { label: "View Property Plan", href: "/property-plan.pdf", external: true },
-};
+});

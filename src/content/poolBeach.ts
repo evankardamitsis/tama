@@ -1,6 +1,7 @@
+import { captioned } from "./captions";
 import type { DayPage } from "./types";
 
-export const poolBeach: DayPage = {
+export const poolBeach: DayPage = captioned({
   key: "pool-beach",
   hero: {
     image: {
@@ -35,7 +36,7 @@ export const poolBeach: DayPage = {
   },
   carousel: [
     { type: "image", image: { src: "/images/081-swimmingpool.jpg", alt: "The heated 7 × 15 m pool with sunbeds lining the stone terrace", width: 2048, height: 1365 } },
-    { type: "image", image: { src: "/images/083-swimmingpool.jpg", alt: "Lounge seating beside the pool, shaded by the pergola", width: 2048, height: 1365 } },
+    { type: "image", image: { src: "/images/083-swimmingpool.jpg", alt: "The swimming pool area with the sunset in the backdrop ", width: 2048, height: 1365 } },
     { type: "image", image: { src: "/images/094-swimmingpool.jpg", alt: "The pool at the edge of the terrace, open to the sea beyond", width: 2048, height: 1365 } },
     { type: "image", image: { src: "/images/097-terrace-swimmingpool.jpg", alt: "The pergola dining area on the pool terrace, set for sixteen guests", width: 2048, height: 1365 } },
     { type: "image", image: { src: "/images/105-terrace-privatebeachlevel.jpg", alt: "Thatched parasols and loungers on the terrace above the private beach", width: 2048, height: 1365 } },
@@ -43,4 +44,4 @@ export const poolBeach: DayPage = {
     { type: "image", image: { src: "/images/110-privatebeach.jpg", alt: "The sandy beach below the garden, with sunbeds set out at the water's edge", width: 2048, height: 1365 } },
   ],
   cta: { label: "Enquire", href: "/#enquiries" },
-};
+});

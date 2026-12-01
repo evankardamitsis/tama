@@ -1,6 +1,7 @@
+import { captioned } from "./captions";
 import type { ServicesPage } from "./types";
 
-export const services: ServicesPage = {
+export const services: ServicesPage = captioned({
   hero: {
     image: {
       src: "/images/villa-tama-45.jpg",
@@ -117,4 +118,4 @@ export const services: ServicesPage = {
       { label: "Plan Your Stay", href: "/#enquiries" },
     ],
   },
-};
+});

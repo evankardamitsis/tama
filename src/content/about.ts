@@ -1,6 +1,7 @@
+import { captioned } from "./captions";
 import type { AboutPage } from "./types";
 
-export const about: AboutPage = {
+export const about: AboutPage = captioned({
   hero: {
     image: {
       src: "/images/about-header.jpg",
@@ -157,4 +158,4 @@ export const about: AboutPage = {
       },
     ],
   },
-};
+});
