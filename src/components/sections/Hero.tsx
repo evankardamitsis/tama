@@ -65,28 +65,17 @@ function HeroVideo({
 }
 
 /**
- * A tiny, blurred copy of the hero (about 1 KB, from Contentful's CDN) that
- * shows at once while the full image loads, so the hero is never an empty
- * box. Files served from /public have no small version, so none is drawn.
- */
-function Blur({ image, className = "" }: { image: HeroT["image"]; className?: string }) {
-  if (!image.src.includes("images.ctfassets.net")) return null;
-  return (
-    <div
-      aria-hidden
-      className={`absolute inset-0 scale-110 bg-cover bg-center blur-2xl ${className}`}
-      style={{ backgroundImage: `url(${cdnImage(image.src, 48, 50)})`, backgroundPosition: image.position }}
-    />
-  );
-}
-
-/**
  * Full-bleed hero. Home: 1052px tall with the TAMA / MYKONOS wordmark
  * (324 × 119 centred, top 396). Sub-pages: 620px tall.
  * The image settles from a slight zoom; the wordmark fades up after it.
  */
 /** Never hold the curtain longer than this, whatever the network does. */
 const PRELOAD_TIMEOUT_MS = 2500;
+
+/* A laptop screen at 2x would otherwise fetch the 3840px file (about
+   1.3 MB). Capping the width at 1280 CSS px means 2560px at most (about
+   0.75 MB), still sharp on Retina, and it arrives in roughly half the time. */
+const HERO_SIZES = "(min-width: 640px) min(100vw, 1280px), 100vw";
 
 export function Hero({ hero, size = "page", brand = "TAMA" }: Props) {
   const reduce = useReducedMotion();
@@ -130,17 +119,15 @@ export function Hero({ hero, size = "page", brand = "TAMA" }: Props) {
         animate={{ scale: 1 }}
         transition={{ duration: DUR.slow + 0.4, ease: EASE }}
       >
-        <Blur image={hero.image} className={hero.mobileImage ? "hidden sm:block" : ""} />
-        {hero.mobileImage && <Blur image={hero.mobileImage} className="sm:hidden" />}
         {hero.video && !reduce && <HeroVideo video={hero.video} poster={hero.image.src} mobilePoster={hero.mobileImage?.src} onReady={done} />}
         {/* Still images only when there is no film (or motion is reduced) — the curtain covers buffering. */}
         {hero.video && !reduce ? null : hero.mobileImage ? (
           <>
-            <Picture image={hero.mobileImage} className="absolute inset-0 sm:hidden" sizes="100vw" priority />
-            <Picture image={hero.image} className="absolute inset-0 hidden sm:block" sizes="100vw" priority />
+            <Picture image={hero.mobileImage} className="absolute inset-0 sm:hidden" sizes={HERO_SIZES} priority />
+            <Picture image={hero.image} className="absolute inset-0 hidden sm:block" sizes={HERO_SIZES} priority />
           </>
         ) : (
-          <Picture image={hero.image} className="absolute inset-0" sizes="100vw" priority />
+          <Picture image={hero.image} className="absolute inset-0" sizes={HERO_SIZES} priority />
         )}
       </motion.div>
       {hero.video && <Preloader visible={loading} brand={brand} />}
