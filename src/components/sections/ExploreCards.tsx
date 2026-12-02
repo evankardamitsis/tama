@@ -15,7 +15,8 @@ type Props = {
 /**
  * EXPLORE — four cards in the Services brown. The frame is deliberately
  * thin so the photography carries the card; the label sits on the brown
- * beneath it with an arrow in place of "Discover more".
+ * beneath it with an arrow in place of "Discover more". On phones the
+ * cards stack, each with a wide crop of its photo.
  */
 export function ExploreCards({ heading, cards, current, className = "" }: Props) {
   return (
@@ -23,15 +24,15 @@ export function ExploreCards({ heading, cards, current, className = "" }: Props)
       <Reveal>
         <p className="t-eyebrow">{heading}</p>
       </Reveal>
-      <div className="mt-[24px] -mx-[20px] flex snap-x snap-mandatory gap-[16px] overflow-x-auto px-[20px] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-[20px] sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+      <div className="mt-[24px] flex flex-col gap-[8px] sm:grid sm:grid-cols-2 sm:gap-[20px] lg:grid-cols-4">
         {cards.map((c) => {
           const inner = (
             <>
               <Picture
                 image={c.image}
                 zoom
-                className="aspect-[4/5] w-full"
-                sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 240px"
+                className="aspect-[3/1] w-full sm:aspect-[4/5]"
+                sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw"
               />
               <div className="flex flex-col items-start gap-[10px] pb-[14px] pt-[14px] text-white">
                 <p className="t-h2">{c.title}</p>
@@ -41,7 +42,7 @@ export function ExploreCards({ heading, cards, current, className = "" }: Props)
           );
           const cls = "group block bg-bark p-[14px] pb-0";
           return (
-            <Reveal key={c.key} {...PHOTO} className="w-[240px] shrink-0 snap-start sm:w-auto">
+            <Reveal key={c.key} {...PHOTO}>
               {c.key === current ? (
                 <div className={cls} aria-current="page">
                   {inner}
