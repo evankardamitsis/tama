@@ -49,7 +49,7 @@ export function Navbar({ site }: { site: SiteSettings }) {
       >
         <div className="relative mx-auto h-full w-full max-w-[1440px]">
           {/* Left: menu trigger + links (Figma: x 75, y 11) */}
-          <div className="absolute left-[20px] top-[13px] flex items-center gap-[26px] lg:left-[75px] lg:top-[11px]">
+          <div className="absolute inset-y-0 left-[20px] flex items-center gap-[26px] lg:left-[75px]">
             <button
               type="button"
               aria-label="Open menu"
@@ -57,7 +57,7 @@ export function Navbar({ site }: { site: SiteSettings }) {
               onClick={() => setMenuOpen(true)}
               className={`group -m-[8px] flex items-center p-[8px] transition-colors duration-500 ${scrolled ? "text-bark" : "text-cream"}`}
             >
-              <MenuIcon />
+              <MenuIcon drawIn />
             </button>
             {site.nav.left.map((l) => (
               <NavLink key={l.label} href={l.href} className="t-nav link-line hidden whitespace-nowrap lg:inline-block">

@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { useEffect } from "react";
 import { DUR, EASE } from "@/components/motion/easing";
-import { Icon } from "@/components/ui/Icon";
+import { MenuIcon } from "./MenuIcon";
 import type { Link as LinkT } from "@/content/types";
 import { NavLink } from "@/components/ui/NavLink";
 
@@ -37,14 +37,6 @@ export function MenuOverlay({ open, onClose, links, brand }: Props) {
         aria-label="Main menu"
         className={`absolute left-0 top-0 h-full w-[min(281px,85vw)] bg-sand text-bark shadow-xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
-        <button
-          type="button"
-          aria-label="Close menu"
-          onClick={onClose}
-          className="absolute right-[16px] top-[16px] z-[1] flex h-[19px] w-[18px] items-center justify-center"
-        >
-          <Icon src="/icons/close.svg" width={18} height={19} />
-        </button>
         {/* Scrolls on short phones: with the villa and day pages listed the
             menu is taller than some screens. */}
         <div className="h-full overflow-y-auto overscroll-contain pb-[48px] pl-[55px] pr-[24px] pt-[91px]">
@@ -76,6 +68,22 @@ export function MenuOverlay({ open, onClose, links, brand }: Props) {
         </div>
         <span className="sr-only">{brand}</span>
       </nav>
+      {/* The close button sits exactly over the navbar's menu icon, so the
+          three lines appear to fold into a cross as the menu opens and
+          unfold again as it closes, before handing back to the navbar. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-[54px] max-w-[1440px]">
+        <button
+          type="button"
+          aria-label="Close menu"
+          onClick={onClose}
+          tabIndex={open ? 0 : -1}
+          className={`group absolute inset-y-0 left-[12px] flex items-center px-[8px] text-bark transition-opacity lg:left-[67px] ${
+            open ? "pointer-events-auto opacity-100 duration-150" : "opacity-0 delay-[400ms] duration-200"
+          }`}
+        >
+          <MenuIcon open={open} />
+        </button>
+      </div>
     </div>
   );
 }

@@ -218,9 +218,9 @@ body {
 /* Menu icon lines draw in from the left on first paint. */
 @keyframes menu-line-in {
   from {
-    transform: scaleX(0);
+    scale: 0 1;
   }
   to {
-    transform: scaleX(1);
+    scale: 1 1;
   }
 }
