@@ -214,3 +214,13 @@ body {
     transform: none;
   }
 }
+
+/* Menu icon lines draw in from the left on first paint. */
+@keyframes menu-line-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

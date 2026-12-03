@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
+import { MenuIcon } from "./MenuIcon";
 import { MenuOverlay } from "./MenuOverlay";
 import { useHeroWordmark } from "./heroWordmark";
 import type { SiteSettings } from "@/content/types";
@@ -54,9 +55,9 @@ export function Navbar({ site }: { site: SiteSettings }) {
               aria-label="Open menu"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(true)}
-              className={`flex h-[24px] w-[30px] items-center justify-center transition-transform lg:h-[32px] lg:w-[40px] [&>span]:h-full [&>span]:w-full duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rotate-[36deg] ${scrolled ? "text-bark" : "text-cream"}`}
+              className={`group -m-[8px] flex items-center p-[8px] transition-colors duration-500 ${scrolled ? "text-bark" : "text-cream"}`}
             >
-              <Icon src="/icons/star-white.svg" width="100%" height="100%" />
+              <MenuIcon />
             </button>
             {site.nav.left.map((l) => (
               <NavLink key={l.label} href={l.href} className="t-nav link-line hidden whitespace-nowrap lg:inline-block">

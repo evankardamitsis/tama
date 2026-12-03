@@ -16,7 +16,8 @@ type Props = {
  * EXPLORE — four cards in the Services brown. The frame is deliberately
  * thin so the photography carries the card; the label sits on the brown
  * beneath it with an arrow in place of "Discover more". On phones the
- * cards stack, each with a wide crop of its photo.
+ * cards stack: a wide crop of the photo in a thinner frame, the title
+ * and arrow on one line beneath it.
  */
 export function ExploreCards({ heading, cards, current, className = "" }: Props) {
   return (
@@ -31,16 +32,16 @@ export function ExploreCards({ heading, cards, current, className = "" }: Props)
               <Picture
                 image={c.image}
                 zoom
-                className="aspect-[3/1] w-full sm:aspect-[4/5]"
+                className="aspect-[16/9] w-full sm:aspect-[4/5]"
                 sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw"
               />
-              <div className="flex flex-col items-start gap-[10px] pb-[14px] pt-[14px] text-white">
-                <p className="t-h2">{c.title}</p>
+              <div className="flex items-center justify-between py-[10px] text-white sm:flex-col sm:items-start sm:justify-start sm:gap-[10px] sm:py-[14px]">
+                <p className="t-h2 max-sm:text-[18px]">{c.title}</p>
                 <Arrow className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[6px]" />
               </div>
             </>
           );
-          const cls = "group block bg-bark p-[14px] pb-0";
+          const cls = "group block bg-bark p-[8px] pb-0 sm:p-[14px] sm:pb-0";
           return (
             <Reveal key={c.key} {...PHOTO}>
               {c.key === current ? (
