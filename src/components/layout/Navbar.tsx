@@ -57,7 +57,11 @@ export function Navbar({ site }: { site: SiteSettings }) {
               onClick={() => setMenuOpen(true)}
               className={`group -m-[8px] flex items-center p-[8px] transition-colors duration-500 ${scrolled ? "text-bark" : "text-cream"}`}
             >
-              <MenuIcon drawIn />
+              {/* Hidden while the menu is open: the menu's own copy of this
+                  icon, in the same spot, turns into the close cross. */}
+              <span className={`transition-opacity duration-0 ${menuOpen ? "opacity-0" : "opacity-100 delay-[500ms]"}`}>
+                <MenuIcon drawIn />
+              </span>
             </button>
             {site.nav.left.map((l) => (
               <NavLink key={l.label} href={l.href} className="t-nav link-line hidden whitespace-nowrap lg:inline-block">

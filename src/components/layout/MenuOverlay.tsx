@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { useEffect } from "react";
 import { DUR, EASE } from "@/components/motion/easing";
+import { Icon } from "@/components/ui/Icon";
 import { MenuIcon } from "./MenuIcon";
 import type { Link as LinkT } from "@/content/types";
 import { NavLink } from "@/components/ui/NavLink";
@@ -39,7 +40,7 @@ export function MenuOverlay({ open, onClose, links, brand }: Props) {
       >
         {/* Scrolls on short phones: with the villa and day pages listed the
             menu is taller than some screens. */}
-        <div className="h-full overflow-y-auto overscroll-contain pb-[48px] pl-[55px] pr-[24px] pt-[91px]">
+        <div className="flex h-full flex-col overflow-y-auto overscroll-contain pb-[40px] pl-[55px] pr-[24px] pt-[91px]">
           <ul className="flex flex-col gap-[22px]">
             {links.map((l, i) => (
               <motion.li
@@ -65,20 +66,33 @@ export function MenuOverlay({ open, onClose, links, brand }: Props) {
               </motion.li>
             ))}
           </ul>
+          {/* The Tama star, once the menu button, closes the list. It sits
+              at the foot of the panel, or after the last item on a short
+              screen, and turns in as the menu opens. */}
+          <motion.div
+            className="mt-auto pt-[40px]"
+            initial={false}
+            animate={open ? { opacity: 1, rotate: 0 } : { opacity: 0, rotate: -36 }}
+            transition={{ duration: open ? DUR.slow : DUR.fast, ease: EASE, delay: open ? 0.12 + links.length * 0.05 : 0 }}
+          >
+            <Icon src="/icons/star-white.svg" width={40} height={32} className="text-bark" />
+          </motion.div>
         </div>
         <span className="sr-only">{brand}</span>
       </nav>
       {/* The close button sits exactly over the navbar's menu icon, so the
           three lines appear to fold into a cross as the menu opens and
-          unfold again as it closes, before handing back to the navbar. */}
+          unfold again as it closes. Only one of the two icons shows at a
+          time: they swap instantly, as the menu opens and again once the
+          cross has unfolded (500ms), so they never sit on top of each other. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-[54px] max-w-[1440px]">
         <button
           type="button"
           aria-label="Close menu"
           onClick={onClose}
           tabIndex={open ? 0 : -1}
-          className={`group absolute inset-y-0 left-[12px] flex items-center px-[8px] text-bark transition-opacity lg:left-[67px] ${
-            open ? "pointer-events-auto opacity-100 duration-150" : "opacity-0 delay-[400ms] duration-200"
+          className={`group absolute inset-y-0 left-[12px] flex items-center px-[8px] text-bark transition-opacity duration-0 lg:left-[67px] ${
+            open ? "pointer-events-auto opacity-100" : "opacity-0 delay-[500ms]"
           }`}
         >
           <MenuIcon open={open} />
