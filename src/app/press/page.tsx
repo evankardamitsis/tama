@@ -46,7 +46,7 @@ export default async function PressPage() {
                       sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                     />
                   )}
-                  <div className="flex flex-col gap-[10px]">
+                  <div className="flex flex-col gap-[6px]">
                     <div className="flex h-[44px] items-center">
                       <Image
                         src={p.logo.src}
@@ -57,9 +57,9 @@ export default async function PressPage() {
                         className="w-auto max-w-[150px] object-contain object-left"
                       />
                     </div>
-                    {p.title && <h2 className="t-h2">{p.title}</h2>}
+                    {p.title && <h2 className="mt-[4px] font-angie text-[20px] leading-tight lg:text-[22px]">{p.title}</h2>}
                     {p.issue && <p className="text-bark/70">{p.issue}</p>}
-                    <span className="link-line mt-[4px] self-start">{pdf ? "Read the PDF" : "Read the article"}</span>
+                    <span className="link-line mt-[2px] self-start text-[14px]">{pdf ? "Read the PDF" : "Read the article"}</span>
                   </div>
                 </a>
               </Reveal>
